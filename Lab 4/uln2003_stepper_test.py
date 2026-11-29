@@ -2,9 +2,11 @@ from time import sleep
 from gpiozero import OutputDevice
 
 # 28BYJ-48 stepper on a ULN2003AN, driven from a Raspberry Pi 5.
-# BCM pins match physical pins 11, 12, 13, and 15.
-# ULN2003 IN1 -> GPIO 17, IN2 -> GPIO 18, IN3 -> GPIO 27, IN4 -> GPIO 22.
-# ULN2003 + to 5 V, ULN2003 - to Pi ground.
+# ULN2003 IN1 -> physical pin 11, GPIO 17
+# ULN2003 IN2 -> physical pin 12, GPIO 18
+# ULN2003 IN3 -> physical pin 13, GPIO 27
+# ULN2003 IN4 -> physical pin 15, GPIO 22
+# ULN2003 + to physical pin 2 (5 V), ULN2003 - to physical pin 14 (ground).
 
 in1 = OutputDevice(17)
 in2 = OutputDevice(18)

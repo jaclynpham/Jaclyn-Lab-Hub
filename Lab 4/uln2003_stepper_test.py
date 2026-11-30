@@ -1,4 +1,9 @@
-from time import sleep
+import select
+import sys
+import termios
+import tty
+from time import monotonic, sleep
+
 from gpiozero import OutputDevice
 
 # 28BYJ-48 stepper on a ULN2003AN, driven from a Raspberry Pi 5.
@@ -15,8 +20,7 @@ in4 = OutputDevice(22)
 
 pins = [in1, in2, in3, in4]
 
-# 8-step half-step sequence. 512 cycles * 8 steps = 4096 half-steps,
-# about one turn of the geared output shaft.
+# 8-step half-step sequence. One step of this list is one half-step.
 half_step_seq = [
     [1, 0, 0, 0],
     [1, 1, 0, 0],
@@ -28,19 +32,15 @@ half_step_seq = [
     [1, 0, 0, 1],
 ]
 
+# Seconds between half-steps. Lower is faster.
+STEP_DELAY = 0.0015
+# Hold F or B to keep turning. Stop shortly after the key is released.
+RELEASE_AFTER = 0.4
 
-# 0.0015 s per step is fast enough that this motor stalls and the shaft
-# stays still. 0.01 s is slow enough to see, about 40 seconds per turn.
-STEP_DELAY = 0.01
 
-
-def step_motor(steps, delay=STEP_DELAY, reverse=False):
-    seq = half_step_seq[::-1] if reverse else half_step_seq
-    for _ in range(steps):
-        for pattern in seq:
-            for pin, state in zip(pins, pattern):
-                pin.value = 1 if state else 0
-            sleep(delay)
+def apply_pattern(pattern):
+    for pin, state in zip(pins, pattern):
+        pin.value = 1 if state else 0
 
 
 def release_motor():
@@ -48,26 +48,56 @@ def release_motor():
         pin.off()
 
 
-def light_each_input():
-    # Each ULN2003 LED should light in order: IN1, IN2, IN3, IN4.
-    print("Lighting IN1, IN2, IN3, IN4. Watch the four LEDs on the driver.")
-    for pin in pins:
+def read_keys():
+    keys = []
+    while select.select([sys.stdin], [], [], 0)[0]:
+        keys.append(sys.stdin.read(1))
+    return keys
+
+
+def main():
+    print("Hold F to turn forward, B to turn backward.")
+    print("Release the key and the motor stops. Q quits.")
+    step_index = 0
+    direction = 0
+    last_key_at = 0.0
+    released = True
+
+    while True:
+        now = monotonic()
+        for key in read_keys():
+            if key in ("q", "Q", "\x03"):
+                return
+            if key in ("f", "F"):
+                direction = 1
+                last_key_at = now
+            elif key in ("b", "B"):
+                direction = -1
+                last_key_at = now
+
+        if direction and (now - last_key_at) > RELEASE_AFTER:
+            direction = 0
+
+        if direction == 0:
+            if not released:
+                release_motor()
+                released = True
+            sleep(0.01)
+            continue
+
+        released = False
+        step_index = (step_index + direction) % len(half_step_seq)
+        apply_pattern(half_step_seq[step_index])
+        sleep(STEP_DELAY)
+
+
+if __name__ == "__main__":
+    fd = sys.stdin.fileno()
+    old_settings = termios.tcgetattr(fd)
+    tty.setcbreak(fd)
+    try:
+        main()
+    finally:
+        termios.tcsetattr(fd, termios.TCSADRAIN, old_settings)
         release_motor()
-        pin.on()
-        sleep(0.5)
-    release_motor()
-
-
-try:
-    light_each_input()
-    print("Spinning clockwise 1 full turn. This takes about 40 seconds...")
-    step_motor(512, reverse=False)
-    sleep(0.5)
-
-    print("Spinning counter-clockwise 1 full turn...")
-    step_motor(512, reverse=True)
-
-finally:
-    # Turn off all coils so the motor does not stay powered while idle.
-    release_motor()
-    print("Done.")
+        print("\nDone.")

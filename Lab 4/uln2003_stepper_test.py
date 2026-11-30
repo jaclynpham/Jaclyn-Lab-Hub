@@ -33,7 +33,9 @@ half_step_seq = [
 ]
 
 # Seconds between half-steps. Lower is faster.
-STEP_DELAY = 0.0015
+STEP_DELAY = 0.0003
+# Steps taken between key checks, so polling does not slow the motor.
+BURST = 8
 # Hold F or B to keep turning. Stop shortly after the key is released.
 RELEASE_AFTER = 0.4
 
@@ -86,9 +88,10 @@ def main():
             continue
 
         released = False
-        step_index = (step_index + direction) % len(half_step_seq)
-        apply_pattern(half_step_seq[step_index])
-        sleep(STEP_DELAY)
+        for _ in range(BURST):
+            step_index = (step_index + direction) % len(half_step_seq)
+            apply_pattern(half_step_seq[step_index])
+            sleep(STEP_DELAY)
 
 
 if __name__ == "__main__":

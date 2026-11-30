@@ -32,9 +32,12 @@ half_step_seq = [
     [1, 0, 0, 1],
 ]
 
-# Seconds between half-steps. 0.0003 stalls this motor, so the shaft
-# stays still. 0.002 is fast enough to watch and slow enough to turn.
-STEP_DELAY = 0.002
+# 28BYJ-48 at 5 V. The datasheet running limit is about 1000 half-steps
+# per second, which is about 15 RPM at the output shaft (one turn in
+# about 4 seconds). It stalls if it is asked to start that fast, so each
+# press begins at the pull-in rate and ramps to the limit.
+START_DELAY = 0.0017
+MIN_DELAY = 0.001
 # Steps taken between key checks, so polling does not slow the motor.
 BURST = 8
 # Hold F or B to keep turning. Stop shortly after the key is released.
@@ -66,6 +69,7 @@ def main():
     last_key_at = 0.0
     released = True
     announced = 0
+    delay = START_DELAY
 
     while True:
         now = monotonic()
@@ -95,6 +99,7 @@ def main():
             if not released:
                 release_motor()
                 released = True
+                delay = START_DELAY
             sleep(0.01)
             continue
 
@@ -102,7 +107,9 @@ def main():
         for _ in range(BURST):
             step_index = (step_index + direction) % len(half_step_seq)
             apply_pattern(half_step_seq[step_index])
-            sleep(STEP_DELAY)
+            sleep(delay)
+        if delay > MIN_DELAY:
+            delay = max(MIN_DELAY, delay - 0.0001)
 
 
 if __name__ == "__main__":

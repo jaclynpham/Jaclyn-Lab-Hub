@@ -32,8 +32,9 @@ half_step_seq = [
     [1, 0, 0, 1],
 ]
 
-# Seconds between half-steps. Lower is faster.
-STEP_DELAY = 0.0003
+# Seconds between half-steps. 0.0003 stalls this motor, so the shaft
+# stays still. 0.002 is fast enough to watch and slow enough to turn.
+STEP_DELAY = 0.002
 # Steps taken between key checks, so polling does not slow the motor.
 BURST = 8
 # Hold F or B to keep turning. Stop shortly after the key is released.
@@ -64,6 +65,7 @@ def main():
     direction = 0
     last_key_at = 0.0
     released = True
+    announced = 0
 
     while True:
         now = monotonic()
@@ -79,6 +81,15 @@ def main():
 
         if direction and (now - last_key_at) > RELEASE_AFTER:
             direction = 0
+
+        if direction != announced:
+            if direction == 1:
+                print("forward", flush=True)
+            elif direction == -1:
+                print("backward", flush=True)
+            elif announced != 0:
+                print("stopped", flush=True)
+            announced = direction
 
         if direction == 0:
             if not released:

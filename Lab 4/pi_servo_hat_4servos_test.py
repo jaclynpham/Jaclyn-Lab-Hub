@@ -1,28 +1,31 @@
 import pi_servo_hat
 import time
 
-# Four micro servos on the SparkFun Servo pHAT.
-# Same sweep as pi_servo_hat_test.py, on channels 0, 1, 2, and 3 together.
-# For most 9g micro servos (like SG90, MS18, SER0048), safe range is 0-120 degrees.
+# Four servos on the SparkFun Servo pHAT, channels 0, 1, 2, and 3.
+# Sweep the full 0-180 range both ways. Pulse 700-2300 µs matches the
+# FS5106B datasheet maximum. Take the horns off for the first run.
+# If a servo buzzes at either end, stop the script.
 # Plug a USB-C cable into the Servo pHAT. That jack powers the servos.
 
 SERVO_MIN = 0
-SERVO_MAX = 120
-SERVO_CENTER = 60
+SERVO_MAX = 180
+SERVO_CENTER = 90
+SERVO_SWING = 180
 SERVO_CHANNELS = [0, 1, 2, 3]
 
 servo = pi_servo_hat.PiServoHat()
 servo.restart()
+servo.set_pulse_time(0.7, 2.3)
 
 print(
     f"Sweeping servos on channels {SERVO_CHANNELS} "
-    f"from {SERVO_MIN} to {SERVO_MAX} degrees..."
+    f"from {SERVO_MIN} to {SERVO_MAX} degrees (max both ways)..."
 )
 
 
 def move_all(angle):
     for channel in SERVO_CHANNELS:
-        servo.move_servo_position(channel, angle)
+        servo.move_servo_position(channel, angle, swing=SERVO_SWING)
 
 
 try:

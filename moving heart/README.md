@@ -37,9 +37,9 @@ If a machine had a heart, what would it reach for first?
 
 | Name | Focus |
 | :--- | :--- |
-| Jaclyn | Heart cage fabrication; Jansen linkage turning mechanics; documentation |
-| Viktor | Jansen linkage design and fabrication (with Vasudha) |
-| Vasudha | Jansen linkage design and fabrication (with Viktor) |
+| Jaclyn | Heart cage fabrication; turning the full-leg model (split chassis); documentation |
+| Viktor | Individual Jansen leg design and fabrication (with Vasudha) |
+| Vasudha | Individual Jansen leg design and fabrication (with Viktor) |
 | Demi | Thermal scanning, sensing pipeline, and data-to-servo control |
 
 ---
@@ -64,7 +64,7 @@ The Strandbeest / Theo Jansen linkage became the gait language. A woven cage bec
 Three subsystems meet in one sculpture:
 
 1. **Heart cage** — the visible body (hand-woven sculpture mesh, PCB tubes, beads).
-2. **Jansen linkage walkers** — the legs and the split chassis that lets the heart turn.
+2. **Jansen linkage walkers** — individual legs for gait, plus a split chassis so the whole set of legs can turn.
 3. **Thermal seek → servo / motor drive** — the sensing and actuation loop that decides where to go.
 
 ```text
@@ -101,36 +101,55 @@ The cage is the emotional surface of the piece. It had to read as heart and as c
 
 ---
 
-## Iteration 2 — Jansen linkage: fabrication and turning mechanics
+## Iteration 2 — Jansen linkage
 
-### 2a. Fabrication and leg design
+The walking system has two different problems, so we split the work that way.
+
+1. **One leg** — can a single Jansen linkage step cleanly?
+2. **The whole model** — can all the legs together change heading toward warmth?
+
+### 2a. Individual leg design
 
 *Viktor & Vasudha — to add*
 
-This section covers the iteration of the Jansen / Strandbeest leg design: link lengths, mounts, print or cut choices, assembly, and what changed after each walking test.
+This is the design of **one leg**: the Theo Jansen / Strandbeest linkage as a part.
+
+What belongs here:
+
+- Link lengths and proportions for one leg
+- Mounts, joints, print or cut choices
+- Iteration of a single leg until the foot path walked instead of slipped or locked
+- How many of that leg were then multiplied onto the body
+
+The question at this scale is gait, not steering. A good leg steps. It does not yet decide where the heart faces.
 
 <!-- VIKTOR & VASUDHA: add process notes, failed vs working leg versions, dimensions, photos -->
 
-<!-- PHOTO: leg iterations -->
-<!-- *Add photos: early legs → revised legs* -->
+<!-- PHOTO: single-leg prototypes -->
+<!-- *Add photos: early one-leg tests → revised leg* -->
 
-### 2b. Turning mechanics
+<!-- PHOTO: leg set before / on the chassis -->
+<!-- *Add photos: repeated legs as parts* -->
+
+### 2b. Turning the model (all legs together)
 
 *Jaclyn*
 
-**The limitation.** A classic Jansen linkage walks well in a line. Its natural motion is forward and back along one axis. It does not turn well as a single rigid walker. Left alone, the heart could chase warmth only if warmth stayed on its forward line.
+This is not another leg redesign. It is how the **assembled walker** — the model that carries every leg — turns toward a person.
 
-**The move that made turning possible.** We split the model that houses the legs in half. Each half is driven by its own motor. By commanding the two sides separately — same speed for straight walk, different speeds or opposite sense for yaw — the sculpture can change heading. Turning is not a third wheel. It is differential control of two half-bodies.
+**The limitation.** Even with working legs, a Jansen walker wants a straight line. The linkages move forward and back on one axis. A single rigid body of legs can crawl; it cannot freely reorient. For a heart that seeks warmth, that is a dead end: heat off-axis would leave it walking the wrong way.
 
-**Why this matters for the piece.** Seeking a hug is not only approaching; it is orienting. Without turning, warmth to the side would leave the heart stranded. The split chassis makes longing directional.
+**The move.** We split the housing that holds the legs into two halves. Each half has its own motor and its own set of legs. Straight walk means both sides drive together. A turn means the two sides drive at different speeds, or in opposite sense, so the whole creature yaws. The legs keep doing their local step. The split model is what chooses direction.
 
-**Control note.** Early motor tests for a single crank / leg direction live in this folder (`strandbeest_leg.py`). The showcase drive uses the dual-motor half-chassis so the walker can rotate as well as step.
+**Why the split matters for the piece.** A hug is not only distance; it is facing. Turning is how longing becomes navigation. Without it, the sculpture could only hope that warmth stayed in front of it.
 
-<!-- PHOTO: split chassis / two motors -->
-<!-- *Add photos: half-housings, motor placement, turning test* -->
+**Control note.** `strandbeest_leg.py` was an early test of crank direction on one drive. The showcase behavior uses the dual-motor, half-chassis layout so the full set of legs can walk and turn as one body.
 
-<!-- PHOTO: walking + turning demo -->
-<!-- *Add video or stills: straight walk vs turn* -->
+<!-- PHOTO: split chassis with legs mounted -->
+<!-- *Add photos: two half-housings, motor on each side, legs as a set* -->
+
+<!-- PHOTO / VIDEO: whole model turning -->
+<!-- *Add media: straight crawl vs yaw toward warmth* -->
 
 ---
 
@@ -203,7 +222,7 @@ Rebuild standard: another person should be able to recreate sensing, dual-motor 
 
 **What changed**
 
-- Legs alone were not enough; turning required splitting the housing and driving two motors.
+- A working single leg was not enough; turning the whole model required splitting the housing and driving two motors, one per side of legs.
 - The cage was not decoration last; it was built as the emotional body that makes the walk read as a heart seeking a hug.
 - Sensing and mechanics had to meet in one loop, so ownership split by subsystem (cage / legs / heat) while the creature stayed singular.
 
@@ -224,8 +243,8 @@ Engineering made the longing possible. Craft made it feel like a heart. The piec
 | Area | Who |
 | :--- | :--- |
 | Heart cage (mesh, PCB tubes, beads) | Jaclyn |
-| Jansen leg design / fabrication iterations | Viktor, Vasudha |
-| Turning mechanics (split chassis, dual motors) | Jaclyn |
+| Individual Jansen leg design / fabrication | Viktor, Vasudha |
+| Turning the full model (split chassis, dual motors, all legs) | Jaclyn |
 | Thermal scan → data → drive | Demi |
 | Documentation (this page) | Jaclyn (teammates fill their sections) |
 

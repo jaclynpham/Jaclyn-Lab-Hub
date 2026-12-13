@@ -37,10 +37,10 @@ If a machine had a heart, what would it reach for first?
 
 | Name | Focus |
 | :--- | :--- |
-| Jaclyn | Heart cage fabrication; turning the full-leg model (split chassis); documentation |
-| Viktor | Walker mechanical design and fabrication: Jansen legs, eleven CAD revisions, and the v11 chassis |
-| Vasudha | Individual Jansen leg design and fabrication (with Viktor) |
-| Demi | Thermal scanning, sensing pipeline, and data-to-servo control |
+| Jaclyn | Heart cage; version 1 of the model and the moving mechanism; documentation |
+| Viktor | Model design, from the custom chassis through v11; final assembly with Demi and Vasudha |
+| Vasudha | Assembly, including the final model with Viktor and Demi |
+| Demi | Thermal scanning and drive control; final model assembly with Viktor and Vasudha |
 
 ---
 
@@ -119,14 +119,22 @@ The cage is the emotional surface of the piece. It had to read as heart and as c
 
 ## Iteration 2 — Jansen linkage
 
-The walking system has two different problems, so we split the work that way.
+The walker was made in two passes.
 
-1. **The mechanism** — can the legs, cranks, and chassis actually walk?
-2. **The turn** — can the two wings change heading toward warmth?
+1. **Version 1** — Jaclyn’s first model and moving mechanism.
+2. **The designed model** — Viktor’s chassis, through v11. Vasudha helped assemble it. Viktor, Demi, and Vasudha assembled the final model.
 
-### 2a. Legs and chassis
+### 2a. Version 1 of the model and the moving mechanism
 
-*Viktor, with Vasudha on the leg linkage. Full files, print plates, and the assembly guide are in `Viktor_ Frankenstein_Heart_GitHub/`.*
+*Jaclyn*
+
+Version 1 was the first model and the first moving mechanism, before the chassis that was presented. `strandbeest_leg.py` tested crank direction on one drive: stop, clockwise, and counterclockwise.
+
+A Jansen linkage steps forward and back. On one rigid body that gait wants a straight line. It can crawl, and it cannot freely turn toward heat that is off to the side. The model Viktor designed after this gives each wing its own motor, so the two sides can drive together or at different speeds.
+
+### 2b. Model design
+
+*Viktor designed the model. Vasudha helped with assembly. Viktor, Demi, and Vasudha assembled the final model. Files, print plates, and the assembly guide are in `Viktor_ Frankenstein_Heart_GitHub/`.*
 
 The gait started from two physical references, then became a custom chassis.
 
@@ -134,7 +142,7 @@ A yellow Strandbeest-style toy showed how one crank and repeated linkages make a
 
 [Yellow walker floor test](Viktor_%20Frankenstein_Heart_GitHub/videos/early-walker-floor-test.mp4) · [early chassis on the bench](Viktor_%20Frankenstein_Heart_GitHub/videos/early-walker-bench-test.mp4) · [motor bench test](Viktor_%20Frankenstein_Heart_GitHub/videos/motor-bench-test.mp4)
 
-The custom body then went through eleven CAD revisions in Python with build123d. Left and right drives were split at v2. The leg count went from eight to twelve at v3, with three crank stations on each wing, phased 120° apart, so footfalls are spread out instead of landing in two groups. Later revisions opened the center for the mesh heart, shortened the station pitch from 100 mm down to 25 mm, and gave the inner, middle, and outer bays different acrylic outlines that still share the same pivot geometry.
+Viktor then took the model through eleven CAD revisions in Python with build123d. The v1 row below is the first saved CAD checkpoint, not the earlier moving model. Left and right drives were split at v2. The leg count went from eight to twelve at v3, with three crank stations on each wing, phased 120° apart, so footfalls are spread out instead of landing in two groups. Later revisions opened the center for the mesh heart, shortened the station pitch from 100 mm down to 25 mm, and gave the inner, middle, and outer bays different acrylic outlines that still share the same pivot geometry.
 
 | Revision | What changed |
 | :--- | :--- |
@@ -180,25 +188,7 @@ The custom body then went through eleven CAD revisions in Python with build123d.
 
 Build notes, rod lengths, and clip order are in the [v11 assembly guide](Viktor_%20Frankenstein_Heart_GitHub/design/v11/ASSEMBLY_GUIDE.md). The [offline viewer](Viktor_%20Frankenstein_Heart_GitHub/design/v11/View_robot.html) shows the assembly. Final laser files are [Inner](Viktor_%20Frankenstein_Heart_GitHub/design/v11/final-laser/Inner.svg), [Middle](Viktor_%20Frankenstein_Heart_GitHub/design/v11/final-laser/Middle.svg), and [Outer](Viktor_%20Frankenstein_Heart_GitHub/design/v11/final-laser/Outer.svg): four leg sets in each file, 48 acrylic pieces, cut at 100% scale.
 
-### 2b. Turning the model (all legs together)
-
-*Jaclyn*
-
-The walker that was built is the v11 chassis above: two wings, each with its own motor. This section is what that split is for. It is not another leg redesign. It is how the assembled walker turns toward a person.
-
-**The limitation.** Even with working legs, a Jansen walker wants a straight line. The linkages move forward and back on one axis. A single rigid body of legs can crawl; it cannot freely reorient. For a heart that seeks warmth, that is a dead end: heat off-axis would leave it walking the wrong way.
-
-**The move.** We split the housing that holds the legs into two halves. Each half has its own motor and its own set of legs. Straight walk means both sides drive together. A turn means the two sides drive at different speeds, or in opposite sense, so the whole creature yaws. The legs keep doing their local step. The split model is what chooses direction.
-
-**Why the split matters for the piece.** A hug is not only distance; it is facing. Turning is how longing becomes navigation. Without it, the sculpture could only hope that warmth stayed in front of it.
-
-**Control note.** `strandbeest_leg.py` was an early test of crank direction on one drive. The showcase behavior uses the dual-motor, half-chassis layout so the full set of legs can walk and turn as one body.
-
-<!-- PHOTO: split chassis with legs mounted -->
-<!-- *Add photos: two half-housings, motor on each side, legs as a set* -->
-
-<!-- PHOTO / VIDEO: whole model turning -->
-<!-- *Add media: straight crawl vs yaw toward warmth* -->
+The two motors are how the finished model turns. Straight walk means both wings drive together. A turn means the wings drive at different speeds, or in opposite directions, so the whole creature yaws. The legs keep doing their local step. Facing is what makes a hug possible: without a turn, the heart could only walk toward warmth that was already in front of it.
 
 ---
 
@@ -284,7 +274,7 @@ Rebuild standard: another person should be able to recreate sensing, dual-motor 
 - A working single leg was not enough. The chassis went through eleven revisions, from an eight-leg toy study to the twelve-leg v11 walker with two motors.
 - Turning the whole model uses those two motors, one per wing of legs.
 - The cage was not decoration last. It was built as the emotional body that makes the walk read as a heart seeking a hug.
-- Sensing and mechanics had to meet in one loop, so ownership split by subsystem (cage / legs / heat) while the creature stayed singular.
+- Jaclyn built version 1 of the model and the moving mechanism. Viktor designed the model after that. Vasudha helped assemble, and Viktor, Demi, and Vasudha assembled the final model.
 - On the floor, the v11 chassis walks and changes heading. In one hard-floor take it tips at about 0:05–0:06. Carpet trials are in the same handoff for comparison.
 
 **What we wish we knew earlier**
@@ -305,10 +295,12 @@ Engineering made the longing possible. Craft made it feel like a heart. The piec
 | Area | Who |
 | :--- | :--- |
 | Heart cage (mesh, PCB tubes, beads) | Jaclyn |
-| Jansen legs and the v11 walker (CAD, laser-cut links, printed chassis, assembly) | Viktor, with Vasudha on the leg linkage |
-| Turning the full model (two motors, one per wing) | Jaclyn, on the v11 chassis |
+| Version 1 of the model and the moving mechanism | Jaclyn |
+| Model design (legs, chassis, revisions through v11) | Viktor |
+| Assembly | Vasudha |
+| Final model assembly | Viktor, Demi, Vasudha |
 | Thermal scan → data → drive | Demi |
-| Documentation (this page) | Jaclyn (teammates fill their sections) |
+| Documentation (this page) | Jaclyn |
 
 Group work distribution questionnaire: submit with the class form as required.
 

@@ -1,0 +1,12 @@
+{
+  "phase_step_deg": 5,
+  "independent_pose_pairs": 5184,
+  "center_of_mass_xy_assumed_mm": [
+    0,
+    0
+  ],
+  "parked_0_0_required_toe_band_mm": 0.15980837597025754,
+  "worst_required_toe_band_mm": 0.5397653016462272,
+  "fraction_within_2mm": 1.0,
+  "feet": "F pivot points; level frame; no contact dynamics"
+}

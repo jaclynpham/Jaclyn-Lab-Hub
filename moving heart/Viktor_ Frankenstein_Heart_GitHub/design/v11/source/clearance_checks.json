@@ -1,0 +1,16 @@
+{
+  "sample_deg": 2,
+  "minimum_or_lower_bound_mm": {
+    "web": 0.8000001907348633,
+    "wing": 9.0,
+    "offset": 9.0
+  },
+  "closest_sample": {
+    "web": [
+      "-81.5/1/HA",
+      "web_-1_0",
+      0
+    ]
+  },
+  "scope": "Acrylic and assembled Chicago-post envelopes versus webs, overhead rails and offset cranks. Nominal rigid geometry."
+}

@@ -1,0 +1,201 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heart Spider v11 · Assembly viewer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#202324;color:#f9f3e6;font:16px system-ui,sans-serif}canvas{display:block;width:100vw;height:100dvh;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}header,aside,footer{position:fixed;left:clamp(16px,4vw,58px)}header{top:4vh;pointer-events:none}h1{font:normal clamp(27px,4vw,53px) Georgia,serif;letter-spacing:-.04em;margin:0}small{color:#b7b8ae;letter-spacing:.14em;text-transform:uppercase;font-size:11px}aside{bottom:66px;display:flex;flex-wrap:wrap;gap:6px;right:12px}button,select{font:inherit;font-size:14px;background:#353937;color:#fcf8ee;border:1px solid #626963;border-radius:5px;padding:9px 12px}button{cursor:pointer}#play{background:#e8d2b2;color:#222;border-color:#e8d2b2;min-width:84px}footer{bottom:28px;color:#d1d4ca;font-size:13px}#error{position:absolute;inset:40% 10% auto;text-align:center;background:#262b29;padding:18px}aside a{color:#e8d2b2;align-self:center;margin-left:6px}button:focus-visible,select:focus-visible{outline:3px solid #f5d9a7}
+#dimensions{position:fixed;inset:0;width:100vw;height:100dvh;pointer-events:none} #dimensions text{font:600 13px system-ui;paint-order:stroke;stroke:#202324;stroke-width:4;fill:#ffe2ad} #dimensions path{fill:none;stroke:#e8c994;stroke-width:1.2}
+#plateNav{position:fixed;top:calc(4vh + 86px);left:clamp(16px,4vw,58px);right:16px;z-index:2;display:flex;gap:4px;flex-wrap:wrap}
+#plateNav button{padding:5px 8px;font-size:12px}
+#plateNav button[aria-pressed=true]{color:#202324;background:#ffe0a8;border-color:#ffe0a8}
+#platePanel{position:fixed;right:16px;bottom:124px;width:min(258px,calc(100vw - 32px));max-height:46vh;overflow:auto;background:#282d2b;border:1px solid #626963;border-radius:7px;padding:10px 13px;z-index:1;font-size:13px}
+#platePanel summary{cursor:pointer;color:#ffe0a8;overflow-wrap:anywhere}#platePanel p{margin:8px 0;color:#e6ded2}#platePanel select{width:100%;padding:5px 7px}
+#plateMap{width:min(100%,22vh);display:block;margin:7px auto;background:#1e2221;border:1px solid #505953}
+#plateMap .part{cursor:pointer}#plateMap .part polygon{fill:#89735b;stroke:#f1d4a9;stroke-width:1}
+#plateMap .part.active polygon{fill:#ffbf62;stroke:white;stroke-width:2}
+#plateMap text{fill:white;stroke:#1e2221;stroke-width:2.1;paint-order:stroke;font:bold 12px system-ui;pointer-events:none}
+@media(max-height:600px){#plateNav{top:calc(4vh + 58px)}#platePanel{bottom:112px}}
+</style>
+<canvas aria-label="Interactive three-dimensional walking robot"></canvas><svg id="dimensions" aria-label="Measured distances between neighboring fixed leg pivots"></svg><header><small>Frankenstein’s Immortals</small><h1>Heart Spider <i>v11</i></h1></header>
+<nav id="plateNav" aria-label="Assembly views by print file"></nav>
+<details id="platePanel" hidden open>
+ <summary id="plateFile"></summary>
+ <p id="plateNotes"></p>
+ <svg id="plateMap" viewBox="0 0 256 256" aria-label="Part positions on the print plate"></svg>
+ <select id="platePart" aria-label="Find an individual printed part"></select>
+ <label><input id="isolate" type="checkbox"> Hide other parts</label>
+</details>
+<aside><button id="play" aria-pressed="false">▶ Walk</button><select aria-label="Drive mode" id="mode"><option>Straight</option><option>Left turn</option><option>Right turn</option><option>Pivot</option></select><select aria-label="Parts to display" id="view"><option>Full assembly</option><option>Frame</option><option>Drive</option><option>Legs and joints</option><option>Leg root spacing</option></select><button id="reset">Reset view</button><a href="Anatomy.png" target="_blank" rel="noopener">Compare anatomy</a></aside>
+<footer>Drag to rotate · Scroll to zoom · Space to walk</footer><p hidden id="error"></p>
+<script>
+'use strict';
+const scene=/*SCENE*/null;
+const canvas=document.querySelector('canvas'),gl=canvas.getContext('webgl2',{antialias:true});
+function fail(message){const e=document.querySelector('#error');e.hidden=false;e.textContent=message;throw Error(message)}
+if(!gl)fail('This browser could not start WebGL 2. Open Preview.png or use source/Open_Viewer.cmd.');
+const vertex=`#version 300 es
+layout(location=0) in vec3 p;
+uniform mat4 model;
+uniform vec3 rightAxis,upAxis,nearAxis,target;uniform vec2 zoom;
+out vec3 world;
+void main(){world=(model*vec4(p,1.)).xyz;vec3 w=world-target;gl_Position=vec4(dot(w,rightAxis)*zoom.x,dot(w,upAxis)*zoom.y,-dot(w,nearAxis)/650.,1.);}`;
+const fragment=`#version 300 es
+precision highp float;in vec3 world;out vec4 color;uniform vec3 tint,nearAxis;
+void main(){vec3 n=normalize(cross(dFdx(world),dFdy(world)));if(dot(n,nearAxis)<0.)n=-n;vec3 l=normalize(vec3(-.25,-.55,.95));float d=max(0.,dot(n,l));float spec=pow(max(0.,dot(n,normalize(l+nearAxis))),24.);color=vec4(tint*(.53+.56*d)+.13*spec,1.);}`;
+function shader(type,src){const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))fail(gl.getShaderInfoLog(sh));return sh}
+const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vertex));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fragment));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))fail(gl.getProgramInfoLog(program));gl.useProgram(program);
+function decode(base,type){const bytes=Uint8Array.from(atob(base),c=>c.charCodeAt(0));return new type(bytes.buffer)}
+const uniforms=Object.fromEntries(['model','rightAxis','upAxis','nearAxis','zoom','tint','target'].map(k=>[k,gl.getUniformLocation(program,k)]));
+for(const [key,[vb,fb,hex]] of Object.entries(scene.meshes)){
+ const vao=gl.createVertexArray();gl.bindVertexArray(vao);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,decode(vb,Float32Array),gl.STATIC_DRAW);
+ gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,0);
+ const ids=decode(fb,Uint16Array);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,ids,gl.STATIC_DRAW);
+ scene.meshes[key]={vao,count:ids.length,tint:hex.match(/../g).map(v=>parseInt(v,16)/255)};
+}
+for(const k of Object.keys(scene.poses))scene.poses[k]=decode(scene.poses[k],Float32Array);
+const play=document.querySelector('#play'),mode=document.querySelector('#mode'),view=document.querySelector('#view');
+view.value='Leg root spacing';
+const ringColors={AK:[1,.65,.37],DK:[.45,.80,.91]};
+let playing=false,yaw,elevation,scale,drag=null,last=performance.now(),left=0,right=0;
+let activePlate=-1, selectedPart=-1, highlighted=new Set();
+const plateLabels=['Chassis','Mounts','Left frame','Right frame','Left drive','Right drive','Left spacers','Right spacers','Leg arms'];
+const plateNotes=[
+ 'The center chassis sits between the two wings and carries the electronics tray.',
+ 'The motor cradles and clamps fit below the tray, one per side. The servo bridge and sensor carrier sit above it.',
+ 'Install the four webs from the chassis outward. The two rows of rails join the tops of the webs.',
+ 'Install the four webs from the chassis outward. The two rows of rails join the tops of the webs.',
+ 'Start with the motor coupling at the hub. Cranks 1, 2, and 3 run outward. The fixed rods sit beside the cranks.',
+ 'Start with the motor coupling at the hub. Cranks 1, 2, and 3 run outward. The fixed rods sit beside the cranks.',
+ 'The sleeves and split collars position the legs on the fixed rods. The bearing keeper sits at the outside end.',
+ 'The sleeves and split collars position the legs on the fixed rods. The bearing keeper sits at the outside end.',
+ 'A–K and D–K are two arm shapes, with one of each per leg. The C-shaped ends clip onto K. The round eyes attach at A and D.'
+];
+const plateNav=document.querySelector('#plateNav'),platePanel=document.querySelector('#platePanel');
+const platePart=document.querySelector('#platePart'),plateMap=document.querySelector('#plateMap');
+const isolate=document.querySelector('#isolate');
+const plateButtons=['Assembly',...plateLabels.map((label,i)=>`0${i+1} ${label}`)].map((label,i)=>{
+ const button=document.createElement('button');
+ button.textContent=label;
+ button.onclick=()=>setPlate(i-1);
+ plateNav.append(button);
+ return button;
+});
+function reset(){
+ yaw=activePlate>=0?(activePlate===2||activePlate===4||activePlate===6?-.42:.42)
+                   :view.selectedIndex===4?-.38:.44;
+ elevation=activePlate>=0?.50:view.selectedIndex===4?.34:.42;
+ scale=1;
+}
+function selectPart(index){
+ selectedPart=index;
+ const parts=scene.plates[activePlate].parts;
+ highlighted=new Set((index<0?parts:[parts[index]]).flatMap(part=>part.items));
+ platePart.value=String(index);
+ for(const [i,shape] of Array.from(plateMap.children).entries())shape.classList.toggle('active',i===index);
+}
+function setPlate(index, showAssembly=true){
+ activePlate=index;
+ platePanel.hidden=index<0;
+ plateButtons.forEach((button,i)=>button.setAttribute('aria-pressed',i===index+1));
+ if(showAssembly)view.selectedIndex=0;
+ selectedPart=-1;
+ if(index>=0){
+  if(playing)toggle();
+  const plate=scene.plates[index];
+  document.querySelector('#plateFile').textContent=plate.file;
+  document.querySelector('#plateNotes').textContent=plateNotes[index];
+  platePart.replaceChildren(new Option('Highlight the whole plate','-1'),
+    ...plate.parts.map((part,i)=>new Option(`${i+1} · ${part.name.replaceAll('_',' ')}`,i)));
+  plateMap.innerHTML=plate.parts.map((part,i)=>{
+   const points=part.outline.map(([x,y])=>`${x},${256-y}`).join(' ');
+   const [x,y]=part.center;
+   return `<g class="part"><title>${i+1} · ${part.name}</title><polygon points="${points}"/><text x="${x}" y="${256-y}" text-anchor="middle" dominant-baseline="central">${i+1}</text></g>`;
+  }).join('');
+  Array.from(plateMap.children).forEach((shape,i)=>shape.addEventListener('click',()=>selectPart(i)));
+  selectPart(-1);
+ }
+ reset();
+}
+platePart.onchange=()=>selectPart(Number(platePart.value));
+view.onchange=()=>setPlate(-1,false);
+setPlate(-1,false);
+function toggle(){playing=!playing;play.textContent=playing?'Ⅱ Pause':'▶ Walk';play.setAttribute('aria-pressed',playing)}
+play.onclick=toggle;document.querySelector('#reset').onclick=reset;
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();toggle()}});
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]};
+canvas.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.008;elevation=Math.max(-1.52,Math.min(1.52,elevation+(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY]};
+canvas.onpointerup=canvas.onpointercancel=()=>drag=null;
+canvas.addEventListener('wheel',e=>{e.preventDefault();scale=Math.min(5,Math.max(.5,scale*Math.exp(-e.deltaY*.0012)))},{passive:false});
+const modes=[[1,1],[.32,1],[1,.32],[-1,1]],rad=Math.PI/180,model=new Float32Array(16);model[15]=1;
+const groups=[null,['Frame','Tray','Bushes','Bearing','Separators'],['Cranks','Motors','Bearing','Bushes','Printed links'],['Acrylic','Printed links','Hardware']];
+gl.clearColor(.125,.137,.14,1);gl.enable(gl.DEPTH_TEST);
+let dirtyKey='';
+function render(now){
+ const dt=Math.min(.1,(now-last)/1000);last=now;
+ if(playing){const [l,r]=modes[mode.selectedIndex];left+=dt*68*l;right+=dt*68*r}
+ const w=Math.round(innerWidth*Math.min(devicePixelRatio,2)),h=Math.round(innerHeight*Math.min(devicePixelRatio,2));
+ const current=[yaw,elevation,scale,left,right,view.selectedIndex,activePlate,selectedPart,isolate.checked,w,h].join(',');
+ if(current===dirtyKey){requestAnimationFrame(render);return}dirtyKey=current;
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ const cy=Math.cos(yaw),sy=Math.sin(yaw),ce=Math.cos(elevation),se=Math.sin(elevation);
+ gl.uniform3f(uniforms.rightAxis,cy,sy,0);gl.uniform3f(uniforms.upAxis,-sy*se,cy*se,ce);gl.uniform3f(uniforms.nearAxis,sy*ce,-cy*ce,se);
+ const detail=view.selectedIndex===4;
+ const target=detail?[scene.roots[1][0],-38,-12]:[0,0,9];
+ gl.uniform3fv(uniforms.target,target);
+ const half=(detail?Math.max(90,110*h/w):Math.max(140,192*h/w))/scale;gl.uniform2f(uniforms.zoom,h/(w*half),1/half);
+ const overlay=document.querySelector('#dimensions');
+ const project=([x,y,z])=>{
+     x-=target[0];y-=target[1];z-=target[2];
+     const factor=canvas.clientHeight/(2*half);
+     return [canvas.clientWidth/2+factor*(cy*x+sy*y),
+             canvas.clientHeight/2-factor*(-sy*se*x+cy*se*y+ce*z)];
+ };
+ if(detail){
+   const roots=scene.roots.map(project);
+   const marks=scene.roots.map(([x,y,z])=>project([x,y,z+58]));
+   let lines=roots.map(([x,y],i)=>`M${x} ${y}L${marks[i].join(' ')}`).join(' ');
+   lines+=' M'+marks.map(p=>p.join(' ')).join(' L');
+   const labels=marks.slice(1).map(([x,y],i)=>{
+     const mm=scene.roots[i+1][0]-scene.roots[i][0];
+     return `<text text-anchor="middle" x="${(x+marks[i][0])/2}" y="${(y+marks[i][1])/2-7}">${mm.toFixed(2)} mm</text>`;
+   });
+   overlay.innerHTML=`<path d="${lines}"/>`+labels.join('')+
+     roots.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.7" fill="#ffe2ad"/>`).join('');
+ }else if(overlay.childElementCount){overlay.replaceChildren()}
+ const filter=groups[view.selectedIndex];
+ const ringLabels=[];
+ const allItems=scene.items.keys();
+ const passes=activePlate<0?[allItems]:[
+  ...(isolate.checked?[]:[Array.from(allItems).filter(i=>!highlighted.has(i))]),highlighted];
+ for(const pass of passes){
+ if(pass===highlighted)gl.clear(gl.DEPTH_BUFFER_BIT);
+ for(const index of pass){
+  const it=scene.items[index];
+  if(detail&&!(it.station>0&&it.mirror===1))continue;
+  if(filter&&!filter.includes(it.group))continue;
+  const degrees=it.side<0?left:right;
+  if(it.pose){
+   const table=scene.poses[it.pose],phase=((degrees+it.phi)%360+360)%360,a=Math.floor(phase),b=(a+1)%360,t=phase-a;
+   for(let i=0;i<3;i++)for(let j=0;j<4;j++){const k=4*i+j;model[4*j+i]=table[12*a+k]*(1-t)+table[12*b+k]*t}
+   model[12]+=it.station;
+   if(detail&&ringColors[it.link]&&Math.abs(it.station-scene.roots[1][0])<1){
+    const upper=it.link==='AK';
+    const [x,y]=project([model[12]+(upper?4.35:0),model[13],model[14]]);
+    const labelX=x+(upper?42:-42),labelY=y-19;
+    const color=upper?'#ffa65e':'#73cce8';
+    ringLabels.push(`<path d="M${x} ${y} L${labelX} ${labelY}"/><circle cx="${x}" cy="${y}" r="3.5" fill="${color}"/><text x="${labelX}" y="${labelY-5}" text-anchor="${upper?'start':'end'}" style="fill:${color}">${upper?'A–K':'D–K'} ring</text>`);
+   }
+  }else{
+   const angle=degrees*(it.ratio||0)*rad,c=Math.cos(angle),s=Math.sin(angle),z=it.pivot_z||0;
+   model.set([1,0,0,0,0,c,s,0,0,-s,c,0,0,s*z,z*(1-c),1]);
+  }
+  const mesh=scene.meshes[it.mesh];
+  const tint=activePlate>=0?(pass===highlighted?(ringColors[it.link]||[1,.71,.36]):[.27,.30,.29])
+             :(detail&&ringColors[it.link])||mesh.tint;
+  gl.uniformMatrix4fv(uniforms.model,false,model);gl.uniform3fv(uniforms.tint,tint);gl.bindVertexArray(mesh.vao);gl.drawElements(gl.TRIANGLES,mesh.count,gl.UNSIGNED_SHORT,0);
+ }
+ }
+ if(detail)overlay.insertAdjacentHTML('beforeend',ringLabels.join(''));
+ requestAnimationFrame(render);
+}
+requestAnimationFrame(render);
+</script></html>

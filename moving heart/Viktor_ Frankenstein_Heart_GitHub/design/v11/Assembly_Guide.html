@@ -1,0 +1,421 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>V11 assembly guide</title><style>
+:root { color-scheme: light; --ink:#221c1a; --muted:#5f5350; --accent:#832d3b; --line:#e1d8d4; }
+* { box-sizing:border-box; }
+body { margin:0; background:#f6f3ef; color:var(--ink); font:16px/1.6 system-ui,sans-serif; }
+main { max-width:1040px; margin:0 auto; padding:clamp(20px,5vw,64px); background:#fff; }
+h1,h2,h3 { line-height:1.18; }
+h1 { font-size:clamp(34px,6vw,62px); letter-spacing:-.045em; margin:0 0 .4em; }
+h2 { font-size:clamp(24px,4vw,36px); margin-top:1.6em; padding-top:.45em; border-top:2px solid var(--accent); }
+h3 { margin-top:1.4em; }
+a { color:var(--accent); text-underline-offset:.15em; }
+p,ul { margin-block:.7em; }
+img { max-width:100%; height:auto; vertical-align:middle; border-radius:4px; }
+main > p > img { display:block; max-height:620px; object-fit:contain; margin-inline:auto; }
+table { width:100%; border-collapse:collapse; margin-block:1em; font-size:.95rem; }
+th,td { padding:.55em .65em; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; overflow-wrap:anywhere; }
+th { background:#f5eeec; }
+video { width:100%; max-height:350px; background:#211a19; border-radius:6px; }
+.lead-video video { max-height:520px; display:block; }
+.lead-video { margin:1.4em 0; }
+.players { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); gap:16px; margin:1.4em 0; }
+figure { margin:0; }
+figcaption { color:var(--muted); text-align:center; font-size:.95rem; }
+</style></head><body><main><h1 id="heart-spider-v11-assembly-guide">Heart Spider v11 assembly
+guide</h1>
+<p>Build one wing first. Fit its rods, build one pair of legs, and turn
+it by hand before repeating the process.</p>
+<p><a href="View_robot.html">Open the interactive assembly viewer</a>
+and select <strong>Assembly</strong> for the full model. Tabs
+<strong>01–09</strong> match the numbered print files. Select a part in
+a tab to highlight its installed position. The <a
+href="source/Heart_Spider_v11_anatomical_assembly.3mf">assembled 3MF</a>
+also shows the finished arrangement.</p>
+<h2 id="01--sort-the-twelve-black-rods">01 · Sort the twelve black
+rods</h2>
+<p>The black pieces in your photo appear to be the <strong>fixed O-pivot
+rods</strong>. The circular line near one end is a <strong>printed
+groove</strong>. Two half-collars sit in that groove and locate the
+acrylic legs along the rod. The rod stays still as the leg rocks around
+O.</p>
+<ol type="1">
+<li>Set the chassis down with the <strong>OLED edge toward you</strong>.
+The wings extend to your left and right. Call the three bays on either
+wing <strong>Inner</strong>, <strong>Middle</strong>, and
+<strong>Outer</strong>, starting at the chassis.</li>
+<li>Measure the rods end to end with calipers. Sort them into three
+piles of four. The <strong>shortest</strong> go in the middle bays and
+the <strong>longest</strong> go in the outer bays.</li>
+<li>Within each pile, measure from the <strong>end nearest the
+groove</strong> to the <strong>middle of the groove</strong>. The groove
+is closer to that end on Type A. Mark that end with removable tape as
+<strong>IN</strong>, then repeat for all rods. Each length should give
+you two Type A and two Type B.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Bay and acrylic pattern</th>
+<th style="text-align: right;">Rod length</th>
+<th style="text-align: right;">Type A groove from IN end</th>
+<th style="text-align: right;">Type B groove from IN end</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inner</td>
+<td style="text-align: right;">24.92 mm</td>
+<td style="text-align: right;">7.74 mm</td>
+<td style="text-align: right;">10.74 mm</td>
+</tr>
+<tr>
+<td>Middle</td>
+<td style="text-align: right;">23.20 mm</td>
+<td style="text-align: right;">6.02 mm</td>
+<td style="text-align: right;">9.02 mm</td>
+</tr>
+<tr>
+<td>Outer</td>
+<td style="text-align: right;">26.42 mm</td>
+<td style="text-align: right;">6.02 mm</td>
+<td style="text-align: right;">9.02 mm</td>
+</tr>
+</tbody>
+</table>
+<p>These are nominal v11 dimensions. Use the differences to sort your
+actual prints. The photograph alone cannot identify the individual pairs
+reliably.</p>
+<p><img src="assembly_guide/01_rod_map.png"
+alt="Top-down map of all twelve rods, with bay, length, and A or B position labeled" /></p>
+<p><strong>Placement check.</strong> On the left wing, put Type B at the
+front and Type A at the back. On the right wing, put Type A at the front
+and Type B at the back. Every IN end points toward the center
+chassis.</p>
+<h2 id="02--set-out-the-printed-parts-and-hardware">02 · Set out the
+printed parts and hardware</h2>
+<table>
+<thead>
+<tr>
+<th>Original plate</th>
+<th>Where the pieces go</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01 · Center chassis</td>
+<td>Main body between the wings</td>
+</tr>
+<tr>
+<td>02 · Motor and sensor mounts</td>
+<td>Two motor cradles and clamps below the deck, servo bridge and sensor
+carrier above</td>
+</tr>
+<tr>
+<td>03 and 04 · Left and right frames</td>
+<td>Four upright webs and two rows of three overhead rail segments per
+wing</td>
+</tr>
+<tr>
+<td>05 and 06 · Left and right drives</td>
+<td>Motor coupling, three crank sections, and six fixed rods per
+wing</td>
+</tr>
+<tr>
+<td>07 and 08 · Left and right spacers</td>
+<td>Sleeves, split collars, crank bushings, and outer bearing
+keepers</td>
+</tr>
+<tr>
+<td>09 · Leg arms</td>
+<td>Twelve A–K and twelve D–K arms for the whole robot</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Lay out four acrylic links per leg. Each original SVG lays them out
+<strong>L1, L2, L3, L4</strong> from left to right. Keep
+<strong>Inner</strong>, <strong>Middle</strong>, and
+<strong>Outer</strong> sets separate. Each bay uses two identical sets
+of its own pattern, one for the front and one for the back.</li>
+<li>Set aside <strong>24 Chicago screw sets with 8 mm barrels</strong>
+for A and D, and <strong>24 sets with 6 mm barrels</strong> for B and C.
+The final acrylic SVGs use <strong>3.30 mm</strong> pivot holes, as
+tested on the build. The printed arm eyes are <strong>3.20 mm</strong>.
+Check that your actual barrels pass through by hand. <a
+href="final-laser/Inner.svg">Inner SVG</a> · <a
+href="final-laser/Middle.svg">Middle SVG</a> · <a
+href="final-laser/Outer.svg">Outer SVG</a> · <a
+href="laser/Acrylic_Pivot_Clearance_Test.svg">Acrylic clearance
+test</a></li>
+<li>Set aside two outer ball bearings and the chassis fasteners. The
+rail fasteners are <strong>M3</strong>, with <strong>3.34 mm clearance
+holes</strong> in the rails and <strong>2.56 mm pilot holes</strong> in
+the webs. Check screw length against the mating hole depth, especially
+near bearings and rotating parts.</li>
+<li>Remove brims and supports from mating faces, keyed sockets, rod
+grooves, and clip mouths. Keep the bearing seats and pivots free of
+loose plastic.</li>
+</ul>
+<h2 id="03--dry-fit-the-motor-frame-and-crankshaft">03 · Dry-fit the
+motor, frame, and crankshaft</h2>
+<ol type="1">
+<li><p>Place each TT motor in its cradle with the output shaft aimed at
+its wing. Seat the clamp over the motor and fasten the cradle under the
+center chassis.</p></li>
+<li><p>On one side, lay out four webs from the body outward. The
+<strong>outermost web</strong> has the largest circular seat on its
+outward face for the ball bearing and two holes for its keeper. Use
+<strong>03 Left frame</strong> or <strong>04 Right frame</strong> in the
+viewer to identify the two intermediate webs and the rails.</p></li>
+<li><p>Fit the small inboard bushing in the first web and the matching
+intermediate bushings in the next two webs. Align each bushing’s
+retention recess with the screw hole below it.</p></li>
+<li><p>Dry-fit the drive in this order.</p>
+<p><code>Motor shaft → double-D coupling → crank 1 → crank 2 → crank 3 → outer ball bearing</code></p>
+<p>Crank 1 has the long inboard stem. Crank 3 ends in the small round
+journal for the outer bearing. Match the shortened corner of each keyed
+joint to its socket. The keys set the <strong>120° phase
+offsets</strong>. If a key will not seat by hand, check its orientation
+and clear any support residue.</p></li>
+<li><p>Fit the bearing in the outer web and place its keeper on the
+outside. Leave the overhead rail fasteners and keeper accessible while
+you fit the rods. When tightening, verify the shaft still turns
+freely.</p></li>
+</ol>
+<h2 id="04--build-the-acrylic-legs-and-install-the-o-pivot-stacks">04 ·
+Build the acrylic legs and install the O-pivot stacks</h2>
+<p><img src="assembly_guide/03_leg_joints.png"
+alt="One front right leg showing actual link shapes and joint positions A, B, C, D, O, and K" /></p>
+<table>
+<thead>
+<tr>
+<th>Joint</th>
+<th>Connect these pieces</th>
+<th>Fastener</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>A–K printed arm’s round eye and L1 upper triangle</td>
+<td>8 mm Chicago barrel</td>
+</tr>
+<tr>
+<td>B</td>
+<td>L1 upper triangle and L3 link</td>
+<td>6 mm Chicago barrel</td>
+</tr>
+<tr>
+<td>C</td>
+<td>L3 link and L2 foot</td>
+<td>6 mm Chicago barrel</td>
+</tr>
+<tr>
+<td>D</td>
+<td>D–K printed arm’s round eye, L4 rocker, and L2 foot</td>
+<td>8 mm Chicago barrel</td>
+</tr>
+<tr>
+<td>O</td>
+<td>The large holes in L1 and L4</td>
+<td>Fixed grooved rod and spacer stack</td>
+</tr>
+<tr>
+<td>K</td>
+<td>The C-shaped ends of both printed arms</td>
+<td>Snap onto the moving crank pin</td>
+</tr>
+</tbody>
+</table>
+<ol type="1">
+<li><p>Build one set of <strong>L1–L4</strong> for the bay you’re
+working on. Use the drawing to identify the joints. The
+<strong>A–K</strong> arm is the shorter printed link and has the thicker
+round eye. The <strong>D–K</strong> arm is longer and has the thinner
+eye.</p></li>
+<li><p>Dry-fit the Chicago screws. The moving links should pivot freely
+with slight axial play. Confirm that the screws stay engaged and that
+the barrel heads clear neighboring parts as the leg moves.</p></li>
+<li><p>For each rod, gather <strong>one flanged inner sleeve</strong>,
+<strong>two half-collars</strong>, and <strong>one plain outer
+sleeve</strong>. Slide the inner sleeve onto the IN end with its
+<strong>wide, recessed lip facing the groove</strong>. Set the two
+halves radially into the groove, then slide the lip over them. The
+halves should seat together under the lip.</p></li>
+<li><p>From the outer end, slide on <strong>both large O holes</strong>
+from the leg. Use the row order below, read <strong>from the chassis
+outward</strong>. Slide the plain outer sleeve on last.</p>
+<table>
+<thead>
+<tr>
+<th>Rod type</th>
+<th>Stack between the two webs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Flanged inner sleeve → collar in groove → <strong>L4 → L1</strong> →
+plain outer sleeve</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Flanged inner sleeve → collar in groove → <strong>L1 → L4</strong> →
+plain outer sleeve</td>
+</tr>
+</tbody>
+</table>
+<p><img src="assembly_guide/02_rod_stack.png"
+alt="O rod stack showing the inner sleeve lip capturing the split collar, the two acrylic links, and the outer sleeve" /></p>
+<p><a href="assembly_guide/05_spacers_exploded.png">See the 3D exploded
+views of Type A and Type B</a>.</p>
+<p>If the spacer bags got mixed, use these approximate axial lengths.
+Measure the flanged sleeve end to end, including its lip.</p>
+<table>
+<thead>
+<tr>
+<th>Bay</th>
+<th style="text-align: right;">Type A inner / outer sleeve</th>
+<th style="text-align: right;">Type B inner / outer sleeve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inner</td>
+<td style="text-align: right;">4.61 / 7.93 mm</td>
+<td style="text-align: right;">7.61 / 4.93 mm</td>
+</tr>
+<tr>
+<td>Middle</td>
+<td style="text-align: right;">4.81 / 7.93 mm</td>
+<td style="text-align: right;">7.81 / 4.93 mm</td>
+</tr>
+<tr>
+<td>Outer</td>
+<td style="text-align: right;">4.81 / 8.23 mm</td>
+<td style="text-align: right;">7.81 / 5.23 mm</td>
+</tr>
+</tbody>
+</table>
+<p>The nearest sizes are only a few tenths apart. If they’re hard to
+tell apart, use the numbered <strong>07 Left spacers</strong> or
+<strong>08 Right spacers</strong> plate map and check the dry-fitted bay
+for bind or excess play.</p></li>
+<li><p>Capture the two rod ends in the opposing web pockets. Work one
+bay at a time while the webs can still separate. The two rods in each
+bay run parallel to the crankshaft, one at the front and one at the
+back. Check that the rods stay seated and each leg rocks freely around
+its O rod before locking down the rail segments.</p></li>
+</ol>
+<h2 id="05--clip-the-arms-onto-the-crank-pin">05 · Clip the arms onto
+the crank pin</h2>
+<p>Each crank pin drives the front and back leg in its bay. It has a
+center shoulder, with <strong>two clip positions on each side</strong>.
+Start with the legs hanging freely and gently align the clip mouths to
+the pin profile.</p>
+<table>
+<thead>
+<tr>
+<th>Wing</th>
+<th>Clip order on K, from the chassis outward</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Left</td>
+<td>Back D–K → Front A–K → <strong>center shoulder</strong> → Back A–K →
+Front D–K</td>
+</tr>
+<tr>
+<td>Right</td>
+<td>Front D–K → Back A–K → <strong>center shoulder</strong> → Front A–K
+→ Back D–K</td>
+</tr>
+</tbody>
+</table>
+<p>The two <strong>A–K</strong> clips sit next to the center shoulder.
+The <strong>D–K</strong> clips sit at the outer ends of the pin. If the
+front and back arms appear to compete for the same space, recheck the O
+rod type and the K clip order before applying more force.</p>
+<h2 id="06--close-the-frame-and-test-the-motion">06 · Close the frame
+and test the motion</h2>
+<h3 id="join-the-white-overhead-rail-segments">Join the white overhead
+rail segments</h3>
+<p>The white pieces with stepped ends go across the tops of the upright
+webs. Make <strong>four rows of three pieces</strong>, one front row and
+one back row on each wing. Use the frame tabs in the viewer to match the
+mirrored pieces to their rows.</p>
+<p><img src="assembly_guide/04_overhead_rails.png"
+alt="The three v11 rail segments, with a side section showing the two overlaps and all five M3 screw locations" /></p>
+<table>
+<thead>
+<tr>
+<th>From the chassis outward</th>
+<th>Identify the piece</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1 · Inner</strong>, about <strong>47 mm</strong></td>
+<td>Longest piece. Its low tongue slips <strong>under the chassis
+beam</strong>. Its opposite end forms the lower half of the first
+overlap.</td>
+</tr>
+<tr>
+<td><strong>2 · Middle</strong>, about <strong>35 mm</strong></td>
+<td>One high step and one low step. Put the <strong>high step toward the
+chassis</strong>, on top of segment 1.</td>
+</tr>
+<tr>
+<td><strong>3 · Outer</strong>, about <strong>36.5 mm</strong></td>
+<td>Its high step faces the chassis and sits on segment 2. The
+full-height tip ends over the outer bearing web.</td>
+</tr>
+</tbody>
+</table>
+<ol type="1">
+<li>Lay the three pieces over the four web tops with the
+<strong>recesses for the screw heads facing up</strong>. Line up the
+stepped overlaps directly over the two middle webs. The pieces should
+nest flat, with the holes lined up.</li>
+<li>Use <strong>M3 socket-head screws from above</strong>, one at the
+chassis overlap and one into each of the four webs. At each middle web a
+<strong>single screw passes through both overlapped pieces</strong>. The
+screw head sits in the wide recessed opening and the shank passes
+through the small round hole into the pilot below. The elongated cutouts
+are openings in the rail.</li>
+<li>Start with <strong>M3 × 8 mm</strong>. Check one by hand before
+committing to the rest. The nominal clearance bore is <strong>3.34
+mm</strong> and the pilot is <strong>2.56 mm</strong>. The chassis
+connection has a short receiving tongue, so check that the screw seats
+without protruding into the mechanism. Snug the screws gently in the
+plastic.</li>
+</ol>
+<h3 id="test-both-wings">Test both wings</h3>
+<ol type="1">
+<li>With the drive unpowered, rotate the wing through a full turn at the
+crank or coupling. If the motor gearbox resists being turned backward,
+disconnect the coupling first. Check that the rods stay fixed, all arms
+remain clipped, the feet clear the frame, and the pivot screws on all
+six legs stay engaged without binding.</li>
+<li>Repeat the build on the other wing. Compare both wings from the OLED
+side with the viewer before powering the motors.</li>
+</ol>
+<h2 id="07--fit-the-electronics-and-take-the-first-steps">07 · Fit the
+electronics and take the first steps</h2>
+<ol type="1">
+<li>Secure the bare ESP32 on the raised deck supports and the DRV8833
+beside it. Fit the OLED in the front clips if used. The removable top
+bridge carries the servo and sensor bracket if installed.</li>
+<li>Secure the single power bank at the rear. Insulate the soldered
+connections, provide strain relief, and keep the motor and power leads
+clear of the cranks and legs. Check polarity, continuity, and the
+verified power connections before plugging in the bank.</li>
+<li>Support the robot with the feet clear, then run each motor briefly
+at low speed. If the legs move freely, set it down and try a short walk.
+Stop and investigate any repeated stall, click, or arm that begins to
+unclip.</li>
+</ol>
+<p><a
+href="../Heart_Spider_5V_Power_Bank/Power_bank_placement.png">Power-bank
+placement reference</a></p>
+</main></body></html>

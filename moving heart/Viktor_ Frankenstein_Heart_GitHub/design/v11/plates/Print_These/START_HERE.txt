@@ -1,0 +1,18 @@
+Heart Spider v11 | Five color-grouped print jobs
+
+Open each 3MF as a project in Bambu Studio. These projects are set up for
+the Bambu Lab H2D with 0.4 mm nozzles, Textured PEI Plate and Bambu PLA Basic.
+Match each project's slot color to the corresponding PLA spool on the printer.
+Slice and export .gcode.3mf for the H2D if using the MakerLAB print farm.
+
+Print each project once:
+
+  Ivory_Chassis.3mf       Ivory    Center electronics chassis
+  Ivory_Frame_01.3mf      Ivory    First set of frame and mount parts
+  Ivory_Frame_02.3mf      Ivory    Remaining frame and mount parts
+  Red_Drive_and_Arms.3mf  Red      Both drives and all 24 leg arms
+  Gray_Spacers.3mf        Gray     Spacers, collars, bushings and bearing keepers
+
+The saved settings use 30 mm/s first-layer walls, 55 mm/s first-layer infill,
+and a 6 mm outer brim with a 0.05 mm gap. The chassis uses tree supports.
+Make sure the physical plate is textured PEI and clean before printing.

@@ -1,0 +1,9 @@
+{
+  "linkage_sample_degrees": 0.25,
+  "max_link_length_error_mm": 5.684341886080802e-14,
+  "highest_joint_z_mm": 33.20012869976405,
+  "collision_sample_degrees": 2,
+  "narrow_phase_pairs_tested": 31556,
+  "surface_contact_pairs": {},
+  "first_contact_phase_deg": {}
+}

@@ -1,0 +1,2028 @@
+[
+  {
+    "name": "web_-1_0",
+    "mesh": "web_-1_0",
+    "group": "Frame",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "web_-1_1",
+    "mesh": "web_-1_1",
+    "group": "Frame",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "web_-1_2",
+    "mesh": "web_-1_2",
+    "group": "Frame",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "web_-1_3",
+    "mesh": "web_-1_3",
+    "group": "Frame",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "wing_rail_-1_-22_0",
+    "mesh": "wing_rail_-1_-22_0",
+    "group": "Frame",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "wing_rail_-1_-22_1",
+    "mesh": "wing_rail_-1_-22_1",
+    "group": "Frame",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "wing_rail_-1_-22_2",
+    "mesh": "wing_rail_-1_-22_2",
+    "group": "Frame",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "wing_rail_-1_22_0",
+    "mesh": "wing_rail_-1_22_0",
+    "group": "Frame",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "wing_rail_-1_22_1",
+    "mesh": "wing_rail_-1_22_1",
+    "group": "Frame",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "wing_rail_-1_22_2",
+    "mesh": "wing_rail_-1_22_2",
+    "group": "Frame",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "web_1_0",
+    "mesh": "web_1_0",
+    "group": "Frame",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "web_1_1",
+    "mesh": "web_1_1",
+    "group": "Frame",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "web_1_2",
+    "mesh": "web_1_2",
+    "group": "Frame",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "web_1_3",
+    "mesh": "web_1_3",
+    "group": "Frame",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "wing_rail_1_-22_0",
+    "mesh": "wing_rail_1_-22_0",
+    "group": "Frame",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "wing_rail_1_-22_1",
+    "mesh": "wing_rail_1_-22_1",
+    "group": "Frame",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "wing_rail_1_-22_2",
+    "mesh": "wing_rail_1_-22_2",
+    "group": "Frame",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "wing_rail_1_22_0",
+    "mesh": "wing_rail_1_22_0",
+    "group": "Frame",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "wing_rail_1_22_1",
+    "mesh": "wing_rail_1_22_1",
+    "group": "Frame",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "wing_rail_1_22_2",
+    "mesh": "wing_rail_1_22_2",
+    "group": "Frame",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "central_electronics_chassis",
+    "mesh": "central_electronics_chassis",
+    "group": "Tray",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "upper_servo_bridge",
+    "mesh": "upper_servo_bridge",
+    "group": "Tray",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "motor_cradle_-1",
+    "mesh": "motor_cradle_-1",
+    "group": "Frame",
+    "side": -1,
+    "ratio": 0
+  },
+  {
+    "name": "motor_clamp_-1",
+    "mesh": "motor_clamp_-1",
+    "group": "Frame",
+    "side": -1,
+    "ratio": 0
+  },
+  {
+    "name": "TT_case_reference_-1",
+    "mesh": "TT_case_reference_-1",
+    "group": "Motors",
+    "side": -1,
+    "ratio": 0
+  },
+  {
+    "name": "TT_shaft_out_-1",
+    "mesh": "TT_shaft_out_-1",
+    "group": "Motors",
+    "side": -1,
+    "ratio": 1
+  },
+  {
+    "name": "TT_shaft_in_-1",
+    "mesh": "TT_shaft_in_-1",
+    "group": "Motors",
+    "side": -1,
+    "ratio": 1
+  },
+  {
+    "name": "motor_cradle_1",
+    "mesh": "motor_cradle_1",
+    "group": "Frame",
+    "side": 1,
+    "ratio": 0
+  },
+  {
+    "name": "motor_clamp_1",
+    "mesh": "motor_clamp_1",
+    "group": "Frame",
+    "side": 1,
+    "ratio": 0
+  },
+  {
+    "name": "TT_case_reference_1",
+    "mesh": "TT_case_reference_1",
+    "group": "Motors",
+    "side": 1,
+    "ratio": 0
+  },
+  {
+    "name": "TT_shaft_out_1",
+    "mesh": "TT_shaft_out_1",
+    "group": "Motors",
+    "side": 1,
+    "ratio": 1
+  },
+  {
+    "name": "TT_shaft_in_1",
+    "mesh": "TT_shaft_in_1",
+    "group": "Motors",
+    "side": 1,
+    "ratio": 1
+  },
+  {
+    "name": "ESP32_board_53p6x22p6",
+    "mesh": "ESP32_board_53p6x22p6",
+    "group": "Electronics",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "driver_DRV8833_allowance",
+    "mesh": "driver_DRV8833_allowance",
+    "group": "Electronics",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "battery_tape_allowance",
+    "mesh": "battery_tape_allowance",
+    "group": "Electronics",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "microservo_reference",
+    "mesh": "microservo_reference",
+    "group": "Electronics",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "thermal_AMG8833_reference",
+    "mesh": "thermal_AMG8833_reference",
+    "group": "Electronics",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "OLED_module_allowance",
+    "mesh": "OLED_module_allowance",
+    "group": "Electronics",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "thermal_servo_carrier",
+    "mesh": "thermal_servo_carrier",
+    "group": "Tray",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "servo_horn_reference",
+    "mesh": "servo_horn_reference",
+    "group": "Electronics",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "double_D_coupling_-1",
+    "mesh": "double_D_coupling_-1",
+    "group": "Cranks",
+    "side": -1,
+    "ratio": 1
+  },
+  {
+    "name": "offset_crank_1_-1",
+    "mesh": "offset_crank_1_-1",
+    "group": "Cranks",
+    "side": -1,
+    "ratio": 1
+  },
+  {
+    "name": "offset_crank_2_-1",
+    "mesh": "offset_crank_2_-1",
+    "group": "Cranks",
+    "side": -1,
+    "ratio": 1
+  },
+  {
+    "name": "offset_crank_3_-1",
+    "mesh": "offset_crank_3_-1",
+    "group": "Cranks",
+    "side": -1,
+    "ratio": 1
+  },
+  {
+    "name": "inboard_PLA_bush_-1",
+    "mesh": "inboard_PLA_bush_-1",
+    "group": "Bushes",
+    "side": -1,
+    "ratio": 0
+  },
+  {
+    "name": "intermediate_PLA_bush_1_-1",
+    "mesh": "intermediate_PLA_bush_1_-1",
+    "group": "Bushes",
+    "side": -1,
+    "ratio": 0
+  },
+  {
+    "name": "intermediate_PLA_bush_2_-1",
+    "mesh": "intermediate_PLA_bush_2_-1",
+    "group": "Bushes",
+    "side": -1,
+    "ratio": 0
+  },
+  {
+    "name": "outer_ball_bearing_-1",
+    "mesh": "outer_ball_bearing_-1",
+    "group": "Bearing",
+    "side": -1,
+    "ratio": 0
+  },
+  {
+    "name": "bearing_keeper_-1",
+    "mesh": "bearing_keeper_-1",
+    "group": "Frame",
+    "side": -1,
+    "ratio": 0
+  },
+  {
+    "name": "pivot_rod_-1_0_-38",
+    "mesh": "pivot_rod_-1_0_-38",
+    "group": "Frame",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "collar_upper_-1_0_-38",
+    "mesh": "collar_upper_-1_0_-38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "collar_lower_-1_0_-38",
+    "mesh": "collar_lower_-1_0_-38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "inner_sleeve_-1_0_-38",
+    "mesh": "inner_sleeve_-1_0_-38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "outer_sleeve_-1_0_-38",
+    "mesh": "outer_sleeve_-1_0_-38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "pivot_rod_-1_0_38",
+    "mesh": "pivot_rod_-1_0_38",
+    "group": "Frame",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "collar_upper_-1_0_38",
+    "mesh": "collar_upper_-1_0_38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "collar_lower_-1_0_38",
+    "mesh": "collar_lower_-1_0_38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "inner_sleeve_-1_0_38",
+    "mesh": "inner_sleeve_-1_0_38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "outer_sleeve_-1_0_38",
+    "mesh": "outer_sleeve_-1_0_38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "pivot_rod_-1_1_-38",
+    "mesh": "pivot_rod_-1_1_-38",
+    "group": "Frame",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "collar_upper_-1_1_-38",
+    "mesh": "collar_upper_-1_1_-38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "collar_lower_-1_1_-38",
+    "mesh": "collar_lower_-1_1_-38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "inner_sleeve_-1_1_-38",
+    "mesh": "inner_sleeve_-1_1_-38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "outer_sleeve_-1_1_-38",
+    "mesh": "outer_sleeve_-1_1_-38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "pivot_rod_-1_1_38",
+    "mesh": "pivot_rod_-1_1_38",
+    "group": "Frame",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "collar_upper_-1_1_38",
+    "mesh": "collar_upper_-1_1_38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "collar_lower_-1_1_38",
+    "mesh": "collar_lower_-1_1_38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "inner_sleeve_-1_1_38",
+    "mesh": "inner_sleeve_-1_1_38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "outer_sleeve_-1_1_38",
+    "mesh": "outer_sleeve_-1_1_38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "pivot_rod_-1_2_-38",
+    "mesh": "pivot_rod_-1_2_-38",
+    "group": "Frame",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "collar_upper_-1_2_-38",
+    "mesh": "collar_upper_-1_2_-38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "collar_lower_-1_2_-38",
+    "mesh": "collar_lower_-1_2_-38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "inner_sleeve_-1_2_-38",
+    "mesh": "inner_sleeve_-1_2_-38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "outer_sleeve_-1_2_-38",
+    "mesh": "outer_sleeve_-1_2_-38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "pivot_rod_-1_2_38",
+    "mesh": "pivot_rod_-1_2_38",
+    "group": "Frame",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "collar_upper_-1_2_38",
+    "mesh": "collar_upper_-1_2_38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "collar_lower_-1_2_38",
+    "mesh": "collar_lower_-1_2_38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "inner_sleeve_-1_2_38",
+    "mesh": "inner_sleeve_-1_2_38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "outer_sleeve_-1_2_38",
+    "mesh": "outer_sleeve_-1_2_38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "double_D_coupling_1",
+    "mesh": "double_D_coupling_1",
+    "group": "Cranks",
+    "side": 1,
+    "ratio": 1
+  },
+  {
+    "name": "offset_crank_1_1",
+    "mesh": "offset_crank_1_1",
+    "group": "Cranks",
+    "side": 1,
+    "ratio": 1
+  },
+  {
+    "name": "offset_crank_2_1",
+    "mesh": "offset_crank_2_1",
+    "group": "Cranks",
+    "side": 1,
+    "ratio": 1
+  },
+  {
+    "name": "offset_crank_3_1",
+    "mesh": "offset_crank_3_1",
+    "group": "Cranks",
+    "side": 1,
+    "ratio": 1
+  },
+  {
+    "name": "inboard_PLA_bush_1",
+    "mesh": "inboard_PLA_bush_1",
+    "group": "Bushes",
+    "side": 1,
+    "ratio": 0
+  },
+  {
+    "name": "intermediate_PLA_bush_1_1",
+    "mesh": "intermediate_PLA_bush_1_1",
+    "group": "Bushes",
+    "side": 1,
+    "ratio": 0
+  },
+  {
+    "name": "intermediate_PLA_bush_2_1",
+    "mesh": "intermediate_PLA_bush_2_1",
+    "group": "Bushes",
+    "side": 1,
+    "ratio": 0
+  },
+  {
+    "name": "outer_ball_bearing_1",
+    "mesh": "outer_ball_bearing_1",
+    "group": "Bearing",
+    "side": 1,
+    "ratio": 0
+  },
+  {
+    "name": "bearing_keeper_1",
+    "mesh": "bearing_keeper_1",
+    "group": "Frame",
+    "side": 1,
+    "ratio": 0
+  },
+  {
+    "name": "pivot_rod_1_0_-38",
+    "mesh": "pivot_rod_1_0_-38",
+    "group": "Frame",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "collar_upper_1_0_-38",
+    "mesh": "collar_upper_1_0_-38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "collar_lower_1_0_-38",
+    "mesh": "collar_lower_1_0_-38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "inner_sleeve_1_0_-38",
+    "mesh": "inner_sleeve_1_0_-38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "outer_sleeve_1_0_-38",
+    "mesh": "outer_sleeve_1_0_-38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "pivot_rod_1_0_38",
+    "mesh": "pivot_rod_1_0_38",
+    "group": "Frame",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "collar_upper_1_0_38",
+    "mesh": "collar_upper_1_0_38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "collar_lower_1_0_38",
+    "mesh": "collar_lower_1_0_38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "inner_sleeve_1_0_38",
+    "mesh": "inner_sleeve_1_0_38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "outer_sleeve_1_0_38",
+    "mesh": "outer_sleeve_1_0_38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "pivot_rod_1_1_-38",
+    "mesh": "pivot_rod_1_1_-38",
+    "group": "Frame",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "collar_upper_1_1_-38",
+    "mesh": "collar_upper_1_1_-38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "collar_lower_1_1_-38",
+    "mesh": "collar_lower_1_1_-38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "inner_sleeve_1_1_-38",
+    "mesh": "inner_sleeve_1_1_-38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "outer_sleeve_1_1_-38",
+    "mesh": "outer_sleeve_1_1_-38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "pivot_rod_1_1_38",
+    "mesh": "pivot_rod_1_1_38",
+    "group": "Frame",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "collar_upper_1_1_38",
+    "mesh": "collar_upper_1_1_38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "collar_lower_1_1_38",
+    "mesh": "collar_lower_1_1_38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "inner_sleeve_1_1_38",
+    "mesh": "inner_sleeve_1_1_38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "outer_sleeve_1_1_38",
+    "mesh": "outer_sleeve_1_1_38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "pivot_rod_1_2_-38",
+    "mesh": "pivot_rod_1_2_-38",
+    "group": "Frame",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "collar_upper_1_2_-38",
+    "mesh": "collar_upper_1_2_-38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "collar_lower_1_2_-38",
+    "mesh": "collar_lower_1_2_-38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "inner_sleeve_1_2_-38",
+    "mesh": "inner_sleeve_1_2_-38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "outer_sleeve_1_2_-38",
+    "mesh": "outer_sleeve_1_2_-38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "pivot_rod_1_2_38",
+    "mesh": "pivot_rod_1_2_38",
+    "group": "Frame",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "collar_upper_1_2_38",
+    "mesh": "collar_upper_1_2_38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "collar_lower_1_2_38",
+    "mesh": "collar_lower_1_2_38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "inner_sleeve_1_2_38",
+    "mesh": "inner_sleeve_1_2_38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "outer_sleeve_1_2_38",
+    "mesh": "outer_sleeve_1_2_38",
+    "group": "Separators",
+    "side": 0,
+    "ratio": 0
+  },
+  {
+    "name": "-81.5/-1/L1",
+    "mesh": "L1_Inner",
+    "link": "L1",
+    "group": "Acrylic",
+    "side": -1,
+    "station": -81.5,
+    "mirror": -1,
+    "phi": 45
+  },
+  {
+    "name": "-81.5/-1/L2",
+    "mesh": "L2_Inner",
+    "link": "L2",
+    "group": "Acrylic",
+    "side": -1,
+    "station": -81.5,
+    "mirror": -1,
+    "phi": 45
+  },
+  {
+    "name": "-81.5/-1/L3",
+    "mesh": "L3_Inner",
+    "link": "L3",
+    "group": "Acrylic",
+    "side": -1,
+    "station": -81.5,
+    "mirror": -1,
+    "phi": 45
+  },
+  {
+    "name": "-81.5/-1/L4",
+    "mesh": "L4_Inner",
+    "link": "L4",
+    "group": "Acrylic",
+    "side": -1,
+    "station": -81.5,
+    "mirror": -1,
+    "phi": 45
+  },
+  {
+    "name": "-81.5/-1/AK",
+    "mesh": "AK",
+    "link": "AK",
+    "group": "Printed links",
+    "side": -1,
+    "station": -81.5,
+    "mirror": -1,
+    "phi": 45
+  },
+  {
+    "name": "-81.5/-1/DK",
+    "mesh": "DK",
+    "link": "DK",
+    "group": "Printed links",
+    "side": -1,
+    "station": -81.5,
+    "mirror": -1,
+    "phi": 45
+  },
+  {
+    "name": "-81.5/-1/HA",
+    "mesh": "HA",
+    "link": "HA",
+    "group": "Hardware",
+    "side": -1,
+    "station": -81.5,
+    "mirror": -1,
+    "phi": 45
+  },
+  {
+    "name": "-81.5/-1/HB",
+    "mesh": "HB",
+    "link": "HB",
+    "group": "Hardware",
+    "side": -1,
+    "station": -81.5,
+    "mirror": -1,
+    "phi": 45
+  },
+  {
+    "name": "-81.5/-1/HC",
+    "mesh": "HC",
+    "link": "HC",
+    "group": "Hardware",
+    "side": -1,
+    "station": -81.5,
+    "mirror": -1,
+    "phi": 45
+  },
+  {
+    "name": "-81.5/-1/HD",
+    "mesh": "HD",
+    "link": "HD",
+    "group": "Hardware",
+    "side": -1,
+    "station": -81.5,
+    "mirror": -1,
+    "phi": 45
+  },
+  {
+    "name": "-81.5/1/L1",
+    "mesh": "L1_Inner",
+    "link": "L1",
+    "group": "Acrylic",
+    "side": -1,
+    "station": -81.5,
+    "mirror": 1,
+    "phi": 45
+  },
+  {
+    "name": "-81.5/1/L2",
+    "mesh": "L2_Inner",
+    "link": "L2",
+    "group": "Acrylic",
+    "side": -1,
+    "station": -81.5,
+    "mirror": 1,
+    "phi": 45
+  },
+  {
+    "name": "-81.5/1/L3",
+    "mesh": "L3_Inner",
+    "link": "L3",
+    "group": "Acrylic",
+    "side": -1,
+    "station": -81.5,
+    "mirror": 1,
+    "phi": 45
+  },
+  {
+    "name": "-81.5/1/L4",
+    "mesh": "L4_Inner",
+    "link": "L4",
+    "group": "Acrylic",
+    "side": -1,
+    "station": -81.5,
+    "mirror": 1,
+    "phi": 45
+  },
+  {
+    "name": "-81.5/1/AK",
+    "mesh": "AK",
+    "link": "AK",
+    "group": "Printed links",
+    "side": -1,
+    "station": -81.5,
+    "mirror": 1,
+    "phi": 45
+  },
+  {
+    "name": "-81.5/1/DK",
+    "mesh": "DK",
+    "link": "DK",
+    "group": "Printed links",
+    "side": -1,
+    "station": -81.5,
+    "mirror": 1,
+    "phi": 45
+  },
+  {
+    "name": "-81.5/1/HA",
+    "mesh": "HA",
+    "link": "HA",
+    "group": "Hardware",
+    "side": -1,
+    "station": -81.5,
+    "mirror": 1,
+    "phi": 45
+  },
+  {
+    "name": "-81.5/1/HB",
+    "mesh": "HB",
+    "link": "HB",
+    "group": "Hardware",
+    "side": -1,
+    "station": -81.5,
+    "mirror": 1,
+    "phi": 45
+  },
+  {
+    "name": "-81.5/1/HC",
+    "mesh": "HC",
+    "link": "HC",
+    "group": "Hardware",
+    "side": -1,
+    "station": -81.5,
+    "mirror": 1,
+    "phi": 45
+  },
+  {
+    "name": "-81.5/1/HD",
+    "mesh": "HD",
+    "link": "HD",
+    "group": "Hardware",
+    "side": -1,
+    "station": -81.5,
+    "mirror": 1,
+    "phi": 45
+  },
+  {
+    "name": "-106.5/-1/L1",
+    "mesh": "L1_Middle",
+    "link": "L1",
+    "group": "Acrylic",
+    "side": -1,
+    "station": -106.5,
+    "mirror": -1,
+    "phi": -75
+  },
+  {
+    "name": "-106.5/-1/L2",
+    "mesh": "L2_Middle",
+    "link": "L2",
+    "group": "Acrylic",
+    "side": -1,
+    "station": -106.5,
+    "mirror": -1,
+    "phi": -75
+  },
+  {
+    "name": "-106.5/-1/L3",
+    "mesh": "L3_Middle",
+    "link": "L3",
+    "group": "Acrylic",
+    "side": -1,
+    "station": -106.5,
+    "mirror": -1,
+    "phi": -75
+  },
+  {
+    "name": "-106.5/-1/L4",
+    "mesh": "L4_Middle",
+    "link": "L4",
+    "group": "Acrylic",
+    "side": -1,
+    "station": -106.5,
+    "mirror": -1,
+    "phi": -75
+  },
+  {
+    "name": "-106.5/-1/AK",
+    "mesh": "AK",
+    "link": "AK",
+    "group": "Printed links",
+    "side": -1,
+    "station": -106.5,
+    "mirror": -1,
+    "phi": -75
+  },
+  {
+    "name": "-106.5/-1/DK",
+    "mesh": "DK",
+    "link": "DK",
+    "group": "Printed links",
+    "side": -1,
+    "station": -106.5,
+    "mirror": -1,
+    "phi": -75
+  },
+  {
+    "name": "-106.5/-1/HA",
+    "mesh": "HA",
+    "link": "HA",
+    "group": "Hardware",
+    "side": -1,
+    "station": -106.5,
+    "mirror": -1,
+    "phi": -75
+  },
+  {
+    "name": "-106.5/-1/HB",
+    "mesh": "HB",
+    "link": "HB",
+    "group": "Hardware",
+    "side": -1,
+    "station": -106.5,
+    "mirror": -1,
+    "phi": -75
+  },
+  {
+    "name": "-106.5/-1/HC",
+    "mesh": "HC",
+    "link": "HC",
+    "group": "Hardware",
+    "side": -1,
+    "station": -106.5,
+    "mirror": -1,
+    "phi": -75
+  },
+  {
+    "name": "-106.5/-1/HD",
+    "mesh": "HD",
+    "link": "HD",
+    "group": "Hardware",
+    "side": -1,
+    "station": -106.5,
+    "mirror": -1,
+    "phi": -75
+  },
+  {
+    "name": "-106.5/1/L1",
+    "mesh": "L1_Middle",
+    "link": "L1",
+    "group": "Acrylic",
+    "side": -1,
+    "station": -106.5,
+    "mirror": 1,
+    "phi": -75
+  },
+  {
+    "name": "-106.5/1/L2",
+    "mesh": "L2_Middle",
+    "link": "L2",
+    "group": "Acrylic",
+    "side": -1,
+    "station": -106.5,
+    "mirror": 1,
+    "phi": -75
+  },
+  {
+    "name": "-106.5/1/L3",
+    "mesh": "L3_Middle",
+    "link": "L3",
+    "group": "Acrylic",
+    "side": -1,
+    "station": -106.5,
+    "mirror": 1,
+    "phi": -75
+  },
+  {
+    "name": "-106.5/1/L4",
+    "mesh": "L4_Middle",
+    "link": "L4",
+    "group": "Acrylic",
+    "side": -1,
+    "station": -106.5,
+    "mirror": 1,
+    "phi": -75
+  },
+  {
+    "name": "-106.5/1/AK",
+    "mesh": "AK",
+    "link": "AK",
+    "group": "Printed links",
+    "side": -1,
+    "station": -106.5,
+    "mirror": 1,
+    "phi": -75
+  },
+  {
+    "name": "-106.5/1/DK",
+    "mesh": "DK",
+    "link": "DK",
+    "group": "Printed links",
+    "side": -1,
+    "station": -106.5,
+    "mirror": 1,
+    "phi": -75
+  },
+  {
+    "name": "-106.5/1/HA",
+    "mesh": "HA",
+    "link": "HA",
+    "group": "Hardware",
+    "side": -1,
+    "station": -106.5,
+    "mirror": 1,
+    "phi": -75
+  },
+  {
+    "name": "-106.5/1/HB",
+    "mesh": "HB",
+    "link": "HB",
+    "group": "Hardware",
+    "side": -1,
+    "station": -106.5,
+    "mirror": 1,
+    "phi": -75
+  },
+  {
+    "name": "-106.5/1/HC",
+    "mesh": "HC",
+    "link": "HC",
+    "group": "Hardware",
+    "side": -1,
+    "station": -106.5,
+    "mirror": 1,
+    "phi": -75
+  },
+  {
+    "name": "-106.5/1/HD",
+    "mesh": "HD",
+    "link": "HD",
+    "group": "Hardware",
+    "side": -1,
+    "station": -106.5,
+    "mirror": 1,
+    "phi": -75
+  },
+  {
+    "name": "-131.5/-1/L1",
+    "mesh": "L1_Outer",
+    "link": "L1",
+    "group": "Acrylic",
+    "side": -1,
+    "station": -131.5,
+    "mirror": -1,
+    "phi": -195
+  },
+  {
+    "name": "-131.5/-1/L2",
+    "mesh": "L2_Outer",
+    "link": "L2",
+    "group": "Acrylic",
+    "side": -1,
+    "station": -131.5,
+    "mirror": -1,
+    "phi": -195
+  },
+  {
+    "name": "-131.5/-1/L3",
+    "mesh": "L3_Outer",
+    "link": "L3",
+    "group": "Acrylic",
+    "side": -1,
+    "station": -131.5,
+    "mirror": -1,
+    "phi": -195
+  },
+  {
+    "name": "-131.5/-1/L4",
+    "mesh": "L4_Outer",
+    "link": "L4",
+    "group": "Acrylic",
+    "side": -1,
+    "station": -131.5,
+    "mirror": -1,
+    "phi": -195
+  },
+  {
+    "name": "-131.5/-1/AK",
+    "mesh": "AK",
+    "link": "AK",
+    "group": "Printed links",
+    "side": -1,
+    "station": -131.5,
+    "mirror": -1,
+    "phi": -195
+  },
+  {
+    "name": "-131.5/-1/DK",
+    "mesh": "DK",
+    "link": "DK",
+    "group": "Printed links",
+    "side": -1,
+    "station": -131.5,
+    "mirror": -1,
+    "phi": -195
+  },
+  {
+    "name": "-131.5/-1/HA",
+    "mesh": "HA",
+    "link": "HA",
+    "group": "Hardware",
+    "side": -1,
+    "station": -131.5,
+    "mirror": -1,
+    "phi": -195
+  },
+  {
+    "name": "-131.5/-1/HB",
+    "mesh": "HB",
+    "link": "HB",
+    "group": "Hardware",
+    "side": -1,
+    "station": -131.5,
+    "mirror": -1,
+    "phi": -195
+  },
+  {
+    "name": "-131.5/-1/HC",
+    "mesh": "HC",
+    "link": "HC",
+    "group": "Hardware",
+    "side": -1,
+    "station": -131.5,
+    "mirror": -1,
+    "phi": -195
+  },
+  {
+    "name": "-131.5/-1/HD",
+    "mesh": "HD",
+    "link": "HD",
+    "group": "Hardware",
+    "side": -1,
+    "station": -131.5,
+    "mirror": -1,
+    "phi": -195
+  },
+  {
+    "name": "-131.5/1/L1",
+    "mesh": "L1_Outer",
+    "link": "L1",
+    "group": "Acrylic",
+    "side": -1,
+    "station": -131.5,
+    "mirror": 1,
+    "phi": -195
+  },
+  {
+    "name": "-131.5/1/L2",
+    "mesh": "L2_Outer",
+    "link": "L2",
+    "group": "Acrylic",
+    "side": -1,
+    "station": -131.5,
+    "mirror": 1,
+    "phi": -195
+  },
+  {
+    "name": "-131.5/1/L3",
+    "mesh": "L3_Outer",
+    "link": "L3",
+    "group": "Acrylic",
+    "side": -1,
+    "station": -131.5,
+    "mirror": 1,
+    "phi": -195
+  },
+  {
+    "name": "-131.5/1/L4",
+    "mesh": "L4_Outer",
+    "link": "L4",
+    "group": "Acrylic",
+    "side": -1,
+    "station": -131.5,
+    "mirror": 1,
+    "phi": -195
+  },
+  {
+    "name": "-131.5/1/AK",
+    "mesh": "AK",
+    "link": "AK",
+    "group": "Printed links",
+    "side": -1,
+    "station": -131.5,
+    "mirror": 1,
+    "phi": -195
+  },
+  {
+    "name": "-131.5/1/DK",
+    "mesh": "DK",
+    "link": "DK",
+    "group": "Printed links",
+    "side": -1,
+    "station": -131.5,
+    "mirror": 1,
+    "phi": -195
+  },
+  {
+    "name": "-131.5/1/HA",
+    "mesh": "HA",
+    "link": "HA",
+    "group": "Hardware",
+    "side": -1,
+    "station": -131.5,
+    "mirror": 1,
+    "phi": -195
+  },
+  {
+    "name": "-131.5/1/HB",
+    "mesh": "HB",
+    "link": "HB",
+    "group": "Hardware",
+    "side": -1,
+    "station": -131.5,
+    "mirror": 1,
+    "phi": -195
+  },
+  {
+    "name": "-131.5/1/HC",
+    "mesh": "HC",
+    "link": "HC",
+    "group": "Hardware",
+    "side": -1,
+    "station": -131.5,
+    "mirror": 1,
+    "phi": -195
+  },
+  {
+    "name": "-131.5/1/HD",
+    "mesh": "HD",
+    "link": "HD",
+    "group": "Hardware",
+    "side": -1,
+    "station": -131.5,
+    "mirror": 1,
+    "phi": -195
+  },
+  {
+    "name": "81.5/-1/L1",
+    "mesh": "L1_Inner",
+    "link": "L1",
+    "group": "Acrylic",
+    "side": 1,
+    "station": 81.5,
+    "mirror": -1,
+    "phi": 135
+  },
+  {
+    "name": "81.5/-1/L2",
+    "mesh": "L2_Inner",
+    "link": "L2",
+    "group": "Acrylic",
+    "side": 1,
+    "station": 81.5,
+    "mirror": -1,
+    "phi": 135
+  },
+  {
+    "name": "81.5/-1/L3",
+    "mesh": "L3_Inner",
+    "link": "L3",
+    "group": "Acrylic",
+    "side": 1,
+    "station": 81.5,
+    "mirror": -1,
+    "phi": 135
+  },
+  {
+    "name": "81.5/-1/L4",
+    "mesh": "L4_Inner",
+    "link": "L4",
+    "group": "Acrylic",
+    "side": 1,
+    "station": 81.5,
+    "mirror": -1,
+    "phi": 135
+  },
+  {
+    "name": "81.5/-1/AK",
+    "mesh": "AK",
+    "link": "AK",
+    "group": "Printed links",
+    "side": 1,
+    "station": 81.5,
+    "mirror": -1,
+    "phi": 135
+  },
+  {
+    "name": "81.5/-1/DK",
+    "mesh": "DK",
+    "link": "DK",
+    "group": "Printed links",
+    "side": 1,
+    "station": 81.5,
+    "mirror": -1,
+    "phi": 135
+  },
+  {
+    "name": "81.5/-1/HA",
+    "mesh": "HA",
+    "link": "HA",
+    "group": "Hardware",
+    "side": 1,
+    "station": 81.5,
+    "mirror": -1,
+    "phi": 135
+  },
+  {
+    "name": "81.5/-1/HB",
+    "mesh": "HB",
+    "link": "HB",
+    "group": "Hardware",
+    "side": 1,
+    "station": 81.5,
+    "mirror": -1,
+    "phi": 135
+  },
+  {
+    "name": "81.5/-1/HC",
+    "mesh": "HC",
+    "link": "HC",
+    "group": "Hardware",
+    "side": 1,
+    "station": 81.5,
+    "mirror": -1,
+    "phi": 135
+  },
+  {
+    "name": "81.5/-1/HD",
+    "mesh": "HD",
+    "link": "HD",
+    "group": "Hardware",
+    "side": 1,
+    "station": 81.5,
+    "mirror": -1,
+    "phi": 135
+  },
+  {
+    "name": "81.5/1/L1",
+    "mesh": "L1_Inner",
+    "link": "L1",
+    "group": "Acrylic",
+    "side": 1,
+    "station": 81.5,
+    "mirror": 1,
+    "phi": 135
+  },
+  {
+    "name": "81.5/1/L2",
+    "mesh": "L2_Inner",
+    "link": "L2",
+    "group": "Acrylic",
+    "side": 1,
+    "station": 81.5,
+    "mirror": 1,
+    "phi": 135
+  },
+  {
+    "name": "81.5/1/L3",
+    "mesh": "L3_Inner",
+    "link": "L3",
+    "group": "Acrylic",
+    "side": 1,
+    "station": 81.5,
+    "mirror": 1,
+    "phi": 135
+  },
+  {
+    "name": "81.5/1/L4",
+    "mesh": "L4_Inner",
+    "link": "L4",
+    "group": "Acrylic",
+    "side": 1,
+    "station": 81.5,
+    "mirror": 1,
+    "phi": 135
+  },
+  {
+    "name": "81.5/1/AK",
+    "mesh": "AK",
+    "link": "AK",
+    "group": "Printed links",
+    "side": 1,
+    "station": 81.5,
+    "mirror": 1,
+    "phi": 135
+  },
+  {
+    "name": "81.5/1/DK",
+    "mesh": "DK",
+    "link": "DK",
+    "group": "Printed links",
+    "side": 1,
+    "station": 81.5,
+    "mirror": 1,
+    "phi": 135
+  },
+  {
+    "name": "81.5/1/HA",
+    "mesh": "HA",
+    "link": "HA",
+    "group": "Hardware",
+    "side": 1,
+    "station": 81.5,
+    "mirror": 1,
+    "phi": 135
+  },
+  {
+    "name": "81.5/1/HB",
+    "mesh": "HB",
+    "link": "HB",
+    "group": "Hardware",
+    "side": 1,
+    "station": 81.5,
+    "mirror": 1,
+    "phi": 135
+  },
+  {
+    "name": "81.5/1/HC",
+    "mesh": "HC",
+    "link": "HC",
+    "group": "Hardware",
+    "side": 1,
+    "station": 81.5,
+    "mirror": 1,
+    "phi": 135
+  },
+  {
+    "name": "81.5/1/HD",
+    "mesh": "HD",
+    "link": "HD",
+    "group": "Hardware",
+    "side": 1,
+    "station": 81.5,
+    "mirror": 1,
+    "phi": 135
+  },
+  {
+    "name": "106.5/-1/L1",
+    "mesh": "L1_Middle",
+    "link": "L1",
+    "group": "Acrylic",
+    "side": 1,
+    "station": 106.5,
+    "mirror": -1,
+    "phi": 255
+  },
+  {
+    "name": "106.5/-1/L2",
+    "mesh": "L2_Middle",
+    "link": "L2",
+    "group": "Acrylic",
+    "side": 1,
+    "station": 106.5,
+    "mirror": -1,
+    "phi": 255
+  },
+  {
+    "name": "106.5/-1/L3",
+    "mesh": "L3_Middle",
+    "link": "L3",
+    "group": "Acrylic",
+    "side": 1,
+    "station": 106.5,
+    "mirror": -1,
+    "phi": 255
+  },
+  {
+    "name": "106.5/-1/L4",
+    "mesh": "L4_Middle",
+    "link": "L4",
+    "group": "Acrylic",
+    "side": 1,
+    "station": 106.5,
+    "mirror": -1,
+    "phi": 255
+  },
+  {
+    "name": "106.5/-1/AK",
+    "mesh": "AK",
+    "link": "AK",
+    "group": "Printed links",
+    "side": 1,
+    "station": 106.5,
+    "mirror": -1,
+    "phi": 255
+  },
+  {
+    "name": "106.5/-1/DK",
+    "mesh": "DK",
+    "link": "DK",
+    "group": "Printed links",
+    "side": 1,
+    "station": 106.5,
+    "mirror": -1,
+    "phi": 255
+  },
+  {
+    "name": "106.5/-1/HA",
+    "mesh": "HA",
+    "link": "HA",
+    "group": "Hardware",
+    "side": 1,
+    "station": 106.5,
+    "mirror": -1,
+    "phi": 255
+  },
+  {
+    "name": "106.5/-1/HB",
+    "mesh": "HB",
+    "link": "HB",
+    "group": "Hardware",
+    "side": 1,
+    "station": 106.5,
+    "mirror": -1,
+    "phi": 255
+  },
+  {
+    "name": "106.5/-1/HC",
+    "mesh": "HC",
+    "link": "HC",
+    "group": "Hardware",
+    "side": 1,
+    "station": 106.5,
+    "mirror": -1,
+    "phi": 255
+  },
+  {
+    "name": "106.5/-1/HD",
+    "mesh": "HD",
+    "link": "HD",
+    "group": "Hardware",
+    "side": 1,
+    "station": 106.5,
+    "mirror": -1,
+    "phi": 255
+  },
+  {
+    "name": "106.5/1/L1",
+    "mesh": "L1_Middle",
+    "link": "L1",
+    "group": "Acrylic",
+    "side": 1,
+    "station": 106.5,
+    "mirror": 1,
+    "phi": 255
+  },
+  {
+    "name": "106.5/1/L2",
+    "mesh": "L2_Middle",
+    "link": "L2",
+    "group": "Acrylic",
+    "side": 1,
+    "station": 106.5,
+    "mirror": 1,
+    "phi": 255
+  },
+  {
+    "name": "106.5/1/L3",
+    "mesh": "L3_Middle",
+    "link": "L3",
+    "group": "Acrylic",
+    "side": 1,
+    "station": 106.5,
+    "mirror": 1,
+    "phi": 255
+  },
+  {
+    "name": "106.5/1/L4",
+    "mesh": "L4_Middle",
+    "link": "L4",
+    "group": "Acrylic",
+    "side": 1,
+    "station": 106.5,
+    "mirror": 1,
+    "phi": 255
+  },
+  {
+    "name": "106.5/1/AK",
+    "mesh": "AK",
+    "link": "AK",
+    "group": "Printed links",
+    "side": 1,
+    "station": 106.5,
+    "mirror": 1,
+    "phi": 255
+  },
+  {
+    "name": "106.5/1/DK",
+    "mesh": "DK",
+    "link": "DK",
+    "group": "Printed links",
+    "side": 1,
+    "station": 106.5,
+    "mirror": 1,
+    "phi": 255
+  },
+  {
+    "name": "106.5/1/HA",
+    "mesh": "HA",
+    "link": "HA",
+    "group": "Hardware",
+    "side": 1,
+    "station": 106.5,
+    "mirror": 1,
+    "phi": 255
+  },
+  {
+    "name": "106.5/1/HB",
+    "mesh": "HB",
+    "link": "HB",
+    "group": "Hardware",
+    "side": 1,
+    "station": 106.5,
+    "mirror": 1,
+    "phi": 255
+  },
+  {
+    "name": "106.5/1/HC",
+    "mesh": "HC",
+    "link": "HC",
+    "group": "Hardware",
+    "side": 1,
+    "station": 106.5,
+    "mirror": 1,
+    "phi": 255
+  },
+  {
+    "name": "106.5/1/HD",
+    "mesh": "HD",
+    "link": "HD",
+    "group": "Hardware",
+    "side": 1,
+    "station": 106.5,
+    "mirror": 1,
+    "phi": 255
+  },
+  {
+    "name": "131.5/-1/L1",
+    "mesh": "L1_Outer",
+    "link": "L1",
+    "group": "Acrylic",
+    "side": 1,
+    "station": 131.5,
+    "mirror": -1,
+    "phi": 375
+  },
+  {
+    "name": "131.5/-1/L2",
+    "mesh": "L2_Outer",
+    "link": "L2",
+    "group": "Acrylic",
+    "side": 1,
+    "station": 131.5,
+    "mirror": -1,
+    "phi": 375
+  },
+  {
+    "name": "131.5/-1/L3",
+    "mesh": "L3_Outer",
+    "link": "L3",
+    "group": "Acrylic",
+    "side": 1,
+    "station": 131.5,
+    "mirror": -1,
+    "phi": 375
+  },
+  {
+    "name": "131.5/-1/L4",
+    "mesh": "L4_Outer",
+    "link": "L4",
+    "group": "Acrylic",
+    "side": 1,
+    "station": 131.5,
+    "mirror": -1,
+    "phi": 375
+  },
+  {
+    "name": "131.5/-1/AK",
+    "mesh": "AK",
+    "link": "AK",
+    "group": "Printed links",
+    "side": 1,
+    "station": 131.5,
+    "mirror": -1,
+    "phi": 375
+  },
+  {
+    "name": "131.5/-1/DK",
+    "mesh": "DK",
+    "link": "DK",
+    "group": "Printed links",
+    "side": 1,
+    "station": 131.5,
+    "mirror": -1,
+    "phi": 375
+  },
+  {
+    "name": "131.5/-1/HA",
+    "mesh": "HA",
+    "link": "HA",
+    "group": "Hardware",
+    "side": 1,
+    "station": 131.5,
+    "mirror": -1,
+    "phi": 375
+  },
+  {
+    "name": "131.5/-1/HB",
+    "mesh": "HB",
+    "link": "HB",
+    "group": "Hardware",
+    "side": 1,
+    "station": 131.5,
+    "mirror": -1,
+    "phi": 375
+  },
+  {
+    "name": "131.5/-1/HC",
+    "mesh": "HC",
+    "link": "HC",
+    "group": "Hardware",
+    "side": 1,
+    "station": 131.5,
+    "mirror": -1,
+    "phi": 375
+  },
+  {
+    "name": "131.5/-1/HD",
+    "mesh": "HD",
+    "link": "HD",
+    "group": "Hardware",
+    "side": 1,
+    "station": 131.5,
+    "mirror": -1,
+    "phi": 375
+  },
+  {
+    "name": "131.5/1/L1",
+    "mesh": "L1_Outer",
+    "link": "L1",
+    "group": "Acrylic",
+    "side": 1,
+    "station": 131.5,
+    "mirror": 1,
+    "phi": 375
+  },
+  {
+    "name": "131.5/1/L2",
+    "mesh": "L2_Outer",
+    "link": "L2",
+    "group": "Acrylic",
+    "side": 1,
+    "station": 131.5,
+    "mirror": 1,
+    "phi": 375
+  },
+  {
+    "name": "131.5/1/L3",
+    "mesh": "L3_Outer",
+    "link": "L3",
+    "group": "Acrylic",
+    "side": 1,
+    "station": 131.5,
+    "mirror": 1,
+    "phi": 375
+  },
+  {
+    "name": "131.5/1/L4",
+    "mesh": "L4_Outer",
+    "link": "L4",
+    "group": "Acrylic",
+    "side": 1,
+    "station": 131.5,
+    "mirror": 1,
+    "phi": 375
+  },
+  {
+    "name": "131.5/1/AK",
+    "mesh": "AK",
+    "link": "AK",
+    "group": "Printed links",
+    "side": 1,
+    "station": 131.5,
+    "mirror": 1,
+    "phi": 375
+  },
+  {
+    "name": "131.5/1/DK",
+    "mesh": "DK",
+    "link": "DK",
+    "group": "Printed links",
+    "side": 1,
+    "station": 131.5,
+    "mirror": 1,
+    "phi": 375
+  },
+  {
+    "name": "131.5/1/HA",
+    "mesh": "HA",
+    "link": "HA",
+    "group": "Hardware",
+    "side": 1,
+    "station": 131.5,
+    "mirror": 1,
+    "phi": 375
+  },
+  {
+    "name": "131.5/1/HB",
+    "mesh": "HB",
+    "link": "HB",
+    "group": "Hardware",
+    "side": 1,
+    "station": 131.5,
+    "mirror": 1,
+    "phi": 375
+  },
+  {
+    "name": "131.5/1/HC",
+    "mesh": "HC",
+    "link": "HC",
+    "group": "Hardware",
+    "side": 1,
+    "station": 131.5,
+    "mirror": 1,
+    "phi": 375
+  },
+  {
+    "name": "131.5/1/HD",
+    "mesh": "HD",
+    "link": "HD",
+    "group": "Hardware",
+    "side": 1,
+    "station": 131.5,
+    "mirror": 1,
+    "phi": 375
+  }
+]

@@ -1,0 +1,506 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Frankenstein Heart Wants a Hug</title><style>
+:root { color-scheme: light; --ink:#221c1a; --muted:#5f5350; --accent:#832d3b; --line:#e1d8d4; }
+* { box-sizing:border-box; }
+body { margin:0; background:#f6f3ef; color:var(--ink); font:16px/1.6 system-ui,sans-serif; }
+main { max-width:1040px; margin:0 auto; padding:clamp(20px,5vw,64px); background:#fff; }
+h1,h2,h3 { line-height:1.18; }
+h1 { font-size:clamp(34px,6vw,62px); letter-spacing:-.045em; margin:0 0 .4em; }
+h2 { font-size:clamp(24px,4vw,36px); margin-top:1.6em; padding-top:.45em; border-top:2px solid var(--accent); }
+h3 { margin-top:1.4em; }
+a { color:var(--accent); text-underline-offset:.15em; }
+p,ul { margin-block:.7em; }
+img { max-width:100%; height:auto; vertical-align:middle; border-radius:4px; }
+main > p > img { display:block; max-height:620px; object-fit:contain; margin-inline:auto; }
+table { width:100%; border-collapse:collapse; margin-block:1em; font-size:.95rem; }
+th,td { padding:.55em .65em; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; overflow-wrap:anywhere; }
+th { background:#f5eeec; }
+video { width:100%; max-height:350px; background:#211a19; border-radius:6px; }
+.lead-video video { max-height:520px; display:block; }
+.lead-video { margin:1.4em 0; }
+.players { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); gap:16px; margin:1.4em 0; }
+figure { margin:0; }
+figcaption { color:var(--muted); text-align:center; font-size:.95rem; }
+</style></head><body><main><h1 id="the-frankenstein-heart-wants-a-hug">The Frankenstein Heart Wants
+a Hug</h1>
+<p><strong>Mechanical design and fabrication handoff for the final
+project</strong></p>
+<p>If you received the ZIP, extract it, then open <strong>Open
+Project.html</strong> in your browser to play the videos and download
+design files.</p>
+<p>Team: Demi Hu, Jaclyn Pham, Viktor Radev, and Jaclyn Vasudha.</p>
+<p>This draft documents my mechanical design, prototyping, and
+fabrication work, with AI-assisted CAD iteration and documentation.
+Teammates can add their own work to the shared account. The concept
+material and original sketches below came from the team.</p>
+<p><img src="media/v11-physical.jpg"
+alt="The assembled v11 prototype with its mesh heart, white chassis, and red acrylic legs" /></p>
+<p><em>The v11 build we fabricated, tested, and presented. The mesh
+heart sits between the printed chassis wings. The camera and display sit
+above the leg mechanism.</em></p>
+<h2 id="1-project-plan">1. Project plan</h2>
+<h3 id="big-idea">Big idea</h3>
+<p>We wanted a mechanical heart that would seek human warmth. The
+concept storyboard imagines it crawling toward heat, breaking apart, and
+starting again when someone puts it back together. The repair is part of
+the original story about vulnerability and connection. For the
+presentation build, we concentrated on making the heart move, getting
+the thermal camera and display onto the chassis, and giving people a way
+to engage with the moving object. The storyboard’s intentional
+break-apart and reassembly behavior remained a concept.</p>
+<p><img src="media/concept-storyboard.png"
+alt="The Frankenstein Heart Wants a Hug concept slide, showing a walking heart and parts separated beside it" /></p>
+<p><em>Concept storyboard from the team’s Frankenstein Immortals deck.
+The renderings are concept imagery.</em></p>
+<h3 id="build-timeline">Build timeline</h3>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What we did</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Concept and sketches</td>
+<td>Explored warmth as the interaction and drew the sensor layout,
+motors, supports, bearings, and leg pivots.</td>
+</tr>
+<tr>
+<td>First physical prototype</td>
+<td>Started with a yellow plastic Strandbeest-style toy to see how a
+crank and repeated linkages produce a walking gait. Tried carrying the
+mesh heart on the early mechanism.</td>
+</tr>
+<tr>
+<td>Printable reference</td>
+<td>Printed a <a
+href="https://makerworld.com/en/models/1265317-spider-robot">Spider
+Robot from MakerWorld</a> to study printable joints, frame layout, and
+how the crank couples to the legs.</td>
+</tr>
+<tr>
+<td>Custom design</td>
+<td>Used lessons from both builds to design our own mechanism and
+chassis. The CAD went through 11 revisions. We added independent left
+and right drives, adjusted stance and spacing, and developed a frame
+that fits the sculpted heart.</td>
+</tr>
+<tr>
+<td>Fabrication and presentation</td>
+<td>Selected v11 to print, laser-cut, assemble, and test. Presented the
+assembled build and collected floor and hallway footage.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Parts needed.</strong> Yellow walking toy and MakerWorld
+prints for the early studies. For v11, use PLA, nominal 3 mm red
+acrylic, printed drive arms and pivot hardware, bearings, fasteners, two
+DC gear motors, a DRV8833 motor driver, ESP32, thermal camera, pan
+servo, OLED, wiring, and an external supply. The shell uses hand-shaped
+mesh. See the <a href="design/v11/Assembly_Guide.html">assembly guide</a>
+for part counts and locations.</p>
+<p><strong>Fallback for the updated plan.</strong> Use the early walker
+to show the gait and the thermal camera and display as a separate bench
+demonstration if the complete robot cannot sustain a floor run. A
+supported chassis run can show the cranks and legs moving while the
+floor-load issue is investigated. This records a practical fallback for
+the write-up. The team can confirm whether it was part of the original
+plan or used in class.</p>
+<h2 id="2-functioning-project">2. Functioning project</h2>
+<p>The presented v11 build has 12 legs across two independently driven
+wings. Each wing has three crank stations phased 120° apart, and each
+station drives a pair of legs. The red acrylic links pivot around fixed
+rods, and white printed arms clip to the moving crank pins. This layout
+lets the two drives be commanded at different speeds. The thermal camera
+and OLED sit above the chassis so the intended warm-target behavior can
+be observed during a demonstration.</p>
+<p>The strongest short clip shows a crouching person reaching toward the
+robot as the chassis steps and changes heading on a hard floor. The
+robot tips at about <strong>0:05–0:06</strong>. The hallway clip shows a
+longer run with people moving alongside and reaching toward it. The
+footage shows movement and human engagement. The steering trigger and
+any assistance during those takes still need the team’s
+confirmation.</p>
+<p><a href="videos/v11-chassis-floor-test.mp4">Watch the assembled v11
+chassis floor test</a>. For the separate interaction run and hallway
+trials, see the <a href="media/video-frames-1.jpg">timestamped frame
+sheet</a>.</p>
+<h2 id="3-documentation-of-the-design-process">3. Documentation of the
+design process</h2>
+<h3 id="original-team-sketches">Original team sketches</h3>
+<p>The top-down storyboard sketch explored a moving heart with multiple
+thermal sensors, an obstacle distance sensor, and a magnetic break-apart
+idea. Separate hand drawings explored outboard gears, motors nested
+under the electronics, end bearings, a fixed leg rod, and the change
+from eight to twelve legs. These drawings capture the ideas we explored
+before settling on the final interfaces.</p>
+<table>
+<thead>
+<tr>
+<th>Interaction layout</th>
+<th>Linkage and leg count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="media/sketch-interaction.jpg"><img
+src="media/sketch-interaction.jpg"
+alt="Top-down hand sketch of heat sensors, distance sensing, and a person" /></a></td>
+<td><a href="media/sketch-linkage.jpg"><img
+src="media/sketch-linkage.jpg"
+alt="Hand sketch exploring leg linkage geometry and moving from eight to twelve legs" /></a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>End gears and supports</th>
+<th>Centered motors and electronics</th>
+<th>Crank, bearings, and fixed rod</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="media/sketch-gears.jpg"><img src="media/sketch-gears.jpg"
+alt="End gears, supports, and inboard motors" /></a></td>
+<td><a href="media/sketch-motors.jpg"><img src="media/sketch-motors.jpg"
+alt="Centered motors beneath an early Pi layout" /></a></td>
+<td><a href="media/sketch-axles.jpg"><img src="media/sketch-axles.jpg"
+alt="Outer bearings, central heart envelope, crankshaft, and parallel fixed rod" /></a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="from-the-toy-to-our-own-chassis">From the toy to our own
+chassis</h3>
+<p>The toy gave us a working physical gait to study. The MakerWorld
+print gave us a second reference for the crank and the clip joints. We
+carried forward the linkage geometry, tried laser-cutting the leg parts,
+and returned to printed C-clip arms after the acrylic clips snapped. We
+then developed a custom center body with two independent motor-to-crank
+paths so one side could slow relative to the other. The earlier
+two-phase drive used 180° spacing. The custom three-station drive used
+120° phasing to distribute footfalls.</p>
+<p><a href="videos/early-walker-floor-test.mp4">Watch the yellow walker
+floor test</a> and the <a
+href="videos/early-walker-bench-test.mp4">bench test of the early
+chassis</a>. The <a href="media/video-frames-3.jpg">early prototype
+frame sheet</a> also shows the yellow walker carrying the mesh heart in
+IMG_8440.</p>
+<h3 id="eleven-cad-revisions">Eleven CAD revisions</h3>
+<table>
+<thead>
+<tr>
+<th>Revision</th>
+<th>Mechanical decisions and results</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1</td>
+<td>Early custom-body exploration built around the working linkage. The
+subsequent saved checkpoints give the clearest geometry record.</td>
+</tr>
+<tr>
+<td>v2</td>
+<td>Split the left and right drives around the existing eight-leg
+layout. Introduced pivot rods and captured collars to control side
+play.</td>
+</tr>
+<tr>
+<td>v3</td>
+<td>Moved to 12 legs and three 120° crank stations per wing. Station
+pitch was 100 mm in the saved model.</td>
+</tr>
+<tr>
+<td>v4</td>
+<td>Opened the body for the hand-sculpted mesh heart and moved stations
+inward to 80 mm pitch.</td>
+</tr>
+<tr>
+<td>v5</td>
+<td>Narrowed the electronics tray, stacked boards over the motors, and
+raised the camera. Tightened station pitch to 72 mm. <a
+href="media/v5-cad.png">v5 CAD view</a></td>
+</tr>
+<tr>
+<td>v6</td>
+<td>Shaped the webs and rails around an anatomical visual language.
+Modeled solid chassis volume dropped by about 23% compared with v5. <a
+href="media/v6-cad.png">v6 CAD view</a></td>
+</tr>
+<tr>
+<td>v7</td>
+<td>Shortened the wings to a 57.80 mm station pitch. Kept separate
+rails, webs, crank sections, and rod sleeves. <a
+href="media/v7-cad.png">v7 CAD view</a></td>
+</tr>
+<tr>
+<td>v8</td>
+<td>Reached 50.50 mm station pitch and reduced nominal axial play at the
+fixed pivot. <a href="media/v8-cad.png">v8 CAD view</a></td>
+</tr>
+<tr>
+<td>v9</td>
+<td>Differentiated the left and right webs and rails with different ribs
+and openings. <a href="media/v9-cad.png">v9 CAD view</a></td>
+</tr>
+<tr>
+<td>v10</td>
+<td>Developed different acrylic outlines for the inner, middle, and
+outer legs while keeping their pivot geometry. <a
+href="media/v10-cad.png">v10 CAD view</a></td>
+</tr>
+<tr>
+<td><strong>v11</strong></td>
+<td>Reached 25 mm nominal station pitch, revised the rods, cranks,
+rails, and spacer stacks, and put the two printed drive arms on opposite
+faces of each leg. <strong>Selected, fabricated, tested, and
+presented.</strong></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>v5 · Frame before the anatomical redesign</th>
+<th>v6 · Anatomical frame</th>
+<th>v10 · Different leg profiles by bay</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="media/v5-cad.png"><img src="media/v5-cad.png"
+alt="v5 CAD with straight rails and flat frame supports" /></a></td>
+<td><a href="media/v6-cad.png"><img src="media/v6-cad.png"
+alt="v6 CAD with contoured ribs and forked supports" /></a></td>
+<td><a href="media/v10-cad.png"><img src="media/v10-cad.png"
+alt="v10 CAD with distinct leg outlines for each bay" /></a></td>
+</tr>
+</tbody>
+</table>
+<p><img src="media/v11-cad.png"
+alt="Final v11 CAD showing the compact frame, camera mount, and twelve-leg linkage" /></p>
+<p><em>V11 CAD before adding the mesh shell. The 25 mm station pitch and
+0.80 mm minimum sampled CAD frame clearance are model results. Real
+builds still depend on tolerances, fasteners, flex, and fit.</em></p>
+<h3 id="what-changed-during-fabrication">What changed during
+fabrication</h3>
+<ul>
+<li><strong>Legs wobbled, shifted sideways, or caught.</strong> We
+adjusted the sleeve and collar stacks on the fixed rods and changed the
+order of the crank clips to move a joint away from the frame. The A/B
+rod lengths and mirrored stacks became important assembly checks.</li>
+<li><strong>The pivot needed to hold together and spin.</strong> Screws
+and nuts projected into nearby parts. Chicago screws gave a flatter
+profile and smooth running surface, but some loosened and one mixed
+acrylic-and-printed stack was too thick for the posts on hand. Printed
+pins fit the stack more closely, but caps could come off even when
+glued.</li>
+<li><strong>The first layers on some printed arms were
+incomplete.</strong> We experimented with brims, slower first layers,
+and a flat 2 mm arm variant. For the acrylic pivots, a physical fit
+trial led to 3.30 mm holes. The final laser files are separated by bay,
+with black marking for etching and red contours for cutting.</li>
+<li><strong>Frame alignment and floor grip mattered.</strong> The
+separate web and rail parts were difficult to hold parallel. Some
+drilled holes split the print. Heat-shrink socks gave the acrylic feet a
+grippier contact surface. A future version could use continuous tie rods
+or a one-piece frame, and a hand-crank access point would make setup
+easier.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Sorting and assembly</th>
+<th>First-layer failure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="media/v11-assembly.jpg"
+alt="Red acrylic leg sets and printed rods sorted on a labeled bench layout" /></td>
+<td><img src="media/first-layer.jpg"
+alt="Red drive arms with incomplete spans on a textured build plate" /></td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-archive-of-code-and-design-patterns">4. Archive of code and
+design patterns</h2>
+<h3 id="tools-used">Tools used</h3>
+<ul>
+<li><strong>Python and build123d</strong> for parametric CAD. The <a
+href="design/v11/downloads/v11-cad-source.zip">v11 source ZIP</a>
+includes the chassis, crank, and linkage geometry and the scripts for
+exporting STEP and 3MF files.</li>
+<li><strong>NumPy and SciPy</strong> for assembly poses, linkage motion,
+clearance, and stance checks. <strong>lib3mf</strong> was used to verify
+the exported print plates.</li>
+<li><strong>Bambu Studio</strong> for arranging and slicing the 3MF
+print plates. <strong>SVG</strong> files supplied the acrylic laser-cut
+and etch patterns.</li>
+<li><strong>Cirkit Designer</strong> for the team wiring diagram.</li>
+</ul>
+<h3 id="final-mechanical-design--v11">Final mechanical design — v11</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Full assembly and placement</td>
+<td><a href="design/v11/Assembly_Guide.html">Illustrated assembly
+guide</a>, <a href="design/v11/View_robot.html">animated offline
+viewer</a>, <a
+href="design/v11/source/Heart_Spider_v11_anatomical_assembly.3mf">assembled
+inspection 3MF</a></td>
+</tr>
+<tr>
+<td>Editable geometry</td>
+<td><a download href="design/v11/CAD/Heart_Spider_v11_chassis.step">Chassis
+STEP</a>, <a download href="design/v11/downloads/v11-cad-source.zip">parametric
+CAD and validation files ZIP</a>, <a
+href="design/v11/source/heart_chassis.py">main chassis script</a></td>
+</tr>
+<tr>
+<td>Final laser patterns</td>
+<td><a download href="design/v11/final-laser/Inner.svg">Inner</a>, <a
+href="design/v11/final-laser/Middle.svg">Middle</a>, <a
+href="design/v11/final-laser/Outer.svg">Outer</a>. Four complete leg
+sets per file, 48 acrylic pieces total. Use 100% scale and check fit on
+the actual material.</td>
+</tr>
+<tr>
+<td>Printer projects</td>
+<td><a
+href="design/v11/downloads/v11-numbered-print-plates.zip">Numbered 3MF
+plates ZIP</a>, <a
+href="design/v11/downloads/v11-h2d-print-pack.zip">H2D color-grouped
+print pack ZIP</a>, <a download href="design/v11/plate_manifest.csv">plate
+manifest CSV</a>, <a
+href="design/v11/Heart_Spider_v11_X2D_AK_DK_2mm_Holes_3p30mm.3mf">X2D
+flat arms</a>, <a
+href="design/v11/Heart_Spider_v11_X2D_Replacement_Spacers.3mf">replacement
+spacers</a>, <a
+href="design/v11/Heart_Spider_v11_X2D_AB_Pivot_Rods_Only.3mf">A/B pivot
+rods</a></td>
+</tr>
+<tr>
+<td>Electronics reference</td>
+<td><a href="media/frankenstein-wiring.png">Team wiring diagram</a>.
+Confirm the physical OLED model and supply wiring with the final sketch.
+The diagram labels the OLED 128×64 while the earlier archived firmware
+initializes a 128×32 panel.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Build order.</strong> Cut and sort the acrylic by bay. Print
+the chassis, mounts, wings, crank sections, rods, spacers, and arms. Fit
+one wing and hand-turn it through a full revolution before repeating on
+the other side. Mount and wire the motors, servo, sensor, and OLED, then
+fit the mesh heart and check that it clears the drivetrain and the
+camera sweep.</p>
+<p>Use the final-laser files linked above for the tested 3.30 mm
+variant. The original laser and fit samples remain in the design folder
+for reference. The optional X2D flat arms change the fastener stack, so
+measure the assembled pivot before choosing barrel length.</p>
+<p><strong>Firmware handoff for Demi.</strong> The team used Demi’s code
+for the presentation. Add or confirm the exact sketch and commit flashed
+at the demo, the board and library versions, pin assignments, power
+routing, and how the demonstrated mode handled motor startup and
+scanning. The <a
+href="https://github.com/bydemihu/Interactive-Lab-Hub/tree/Fall2026/Final">shared
+team code folder</a> is a reference until the presentation version is
+confirmed. The separate diagnostic sketch made during troubleshooting is
+not evidence of what ran during the presentation.</p>
+<h2 id="5-video-demonstrating-project-testing">5. Video demonstrating
+project testing</h2><figure class="lead-video"><video controls playsinline preload="metadata" aria-label="V11 chassis floor test" poster="media/v11-floor-test-poster.jpg" src="videos/v11-chassis-floor-test.mp4"></video><figcaption>V11 chassis floor test · 24 seconds</figcaption></figure>
+<p>After extracting the ZIP, open the links below to play the bundled
+clips.</p>
+<table>
+<thead>
+<tr>
+<th>Video</th>
+<th>Test shown</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><a href="videos/v11-chassis-floor-test.mp4">V11 chassis
+floor test</a></strong></td>
+<td>The assembled red-and-white chassis is set down and walks across the
+floor. Source clip IMG_2296.MOV, 24 seconds.</td>
+</tr>
+<tr>
+<td><a href="videos/early-walker-floor-test.mp4">Yellow walker floor
+test</a></td>
+<td>Walk and turn test with the early yellow chassis and exposed wiring.
+Source clip IMG_8467.</td>
+</tr>
+<tr>
+<td><a href="videos/early-walker-bench-test.mp4">Early chassis bench
+test</a></td>
+<td>Hands-on adjustments to the yellow walker and its electronics.
+Source clip IMG_2149.</td>
+</tr>
+<tr>
+<td><a href="videos/motor-bench-test.mp4">Motor bench test</a></td>
+<td>Close view of the yellow gear motors and wiring on the bench. Source
+clip IMG_2147.</td>
+</tr>
+</tbody>
+</table>
+<div class="players"><figure><video controls playsinline preload="metadata" aria-label="Yellow walker floor test" src="videos/early-walker-floor-test.mp4"></video><figcaption>Yellow walker floor test</figcaption></figure><figure><video controls playsinline preload="metadata" aria-label="Early chassis bench test" src="videos/early-walker-bench-test.mp4"></video><figcaption>Early chassis bench test</figcaption></figure><figure><video controls playsinline preload="metadata" aria-label="Motor bench test" src="videos/motor-bench-test.mp4"></video><figcaption>Motor bench test</figcaption></figure></div><h3 id="additional-v11-test-evidence">Additional v11 test evidence</h3>
+<table>
+<thead>
+<tr>
+<th>Clip</th>
+<th>What to look for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>IMG_2323.mov</strong> · Human interaction on the floor</td>
+<td><strong>0:00–0:08.</strong> A crouching person reaches toward the
+walking robot. It changes heading and tips around 0:05–0:06.</td>
+</tr>
+<tr>
+<td><strong>IMG_8621.mov</strong> · Hallway interaction</td>
+<td><strong>0:05–0:20.</strong> A person walks beside the robot and
+reaches toward it. Several floor positions and orientations are
+visible.</td>
+</tr>
+<tr>
+<td><strong>IMG_2320.MOV</strong> · Presentation floor run</td>
+<td><strong>0:00–0:16.</strong> Someone gets the robot in position while
+others watch. Later in the take the camera shows the chassis
+stepping.</td>
+</tr>
+<tr>
+<td><strong>IMG_8639.mov</strong> · Carpet trial</td>
+<td><strong>0:09–0:35.</strong> Low-angle footage of the assembled robot
+in several poses and positions on carpet. Use it alongside the
+hard-floor footage when discussing stability.</td>
+</tr>
+<tr>
+<td><strong>IMG_8440.MOV</strong> · Early yellow walker</td>
+<td><strong>0:01–0:18.</strong> Earlier prototype with the mesh heart
+and exposed motor. Use it for the process section.</td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="media/video-frames-1.jpg">floor and hallway frames</a>
+and <a href="media/video-frames-2.jpg">interaction and carpet frames</a>
+show additional v11 trials. The test setup and any assisted control in
+these takes still need confirmation. The cause of the tip remains
+unconfirmed.</p>
+<h3 id="individual-submission">Individual submission</h3>
+<p>Each teammate needs a copy of the final project deliverables in their
+own lab GitHub repository. Copy this folder into the individual repo,
+merge in teammates’ material and Demi’s confirmed firmware, then submit
+the GitHub link to the page containing this README. Check the selected
+video links from that page before submitting.</p>
+</main></body></html>

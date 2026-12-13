@@ -1,0 +1,10 @@
+{
+  "valid_solids": 118,
+  "static_overlap_mm3": [],
+  "camera_yaw_range_deg": [
+    -35,
+    35
+  ],
+  "camera_yaw_sample_deg": 5,
+  "camera_overlap_mm3": []
+}

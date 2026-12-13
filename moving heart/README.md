@@ -136,6 +136,12 @@ A Jansen linkage steps forward and back. On one rigid body that gait wants a str
 
 *Viktor designed the model. Vasudha helped with assembly. Viktor, Demi, and Vasudha assembled the final model. Files, print plates, and the assembly guide are in `Viktor_ Frankenstein_Heart_GitHub/`.*
 
+<p>
+  <img src="jansen%20linkage.gif" width="70%" alt="Walking linkage model, a Strandbeest-type mechanism with drive cranks, links, frame, and feet" />
+</p>
+
+*Moving mechanism. The drive cranks turn the links, and the feet step.*
+
 The gait started from two physical references, then became a custom chassis.
 
 A yellow Strandbeest-style toy showed how one crank and repeated linkages make a step. A printed [Spider Robot from MakerWorld](https://makerworld.com/en/models/1265317-spider-robot) was the second reference, for joints, frame layout, and how a crank couples to the legs. Laser-cut clips were tried on the leg parts and snapped, so the moving arms went back to printed C-clips. The acrylic links stayed.
